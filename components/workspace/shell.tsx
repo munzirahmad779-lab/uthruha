@@ -19,7 +19,7 @@ import { Progress, Tabs } from "@/components/ui";
 import { OverviewTab } from "@/components/workspace/overview";
 import { StrukturTab } from "@/components/workspace/struktur-tab";
 import { TulisTab } from "@/components/workspace/tulis-tab";
-import { IstilahTab } from "@/components/workspace/istilah-tab";
+import { BahasaTab } from "@/components/workspace/bahasa-tab";
 import { RefTab } from "@/components/workspace/refs-tab";
 import { AuditTab } from "@/components/workspace/audit-tab";
 import { ExportTab } from "@/components/workspace/export-tab";
@@ -30,7 +30,7 @@ const TAB = [
   { id: "ringkas", label: "Ringkasan", ar: "نظرة" },
   { id: "struktur", label: "Struktur", ar: "الهيكل" },
   { id: "tulis", label: "Tulis", ar: "الكتابة" },
-  { id: "istilah", label: "Istilah", ar: "المصطلحات" },
+  { id: "bahasa", label: "Bahasa", ar: "اللغة" },
   { id: "rujukan", label: "Rujukan", ar: "المراجع" },
   { id: "periksa", label: "Periksa", ar: "التدقيق" },
   { id: "ekspor", label: "Ekspor", ar: "التصدير" },
@@ -225,8 +225,8 @@ export function Workspace({ id }: { id: string }) {
           </div>
           <div className="flex flex-col items-start gap-1.5">
             <p className="text-[11px] font-bold uppercase tracking-wide text-ink-500">Lapis</p>
-            <Link href="/premium" className="text-[11px] font-semibold text-gold-700 underline underline-offset-2">
-              Tentang Premium
+            <Link href="/akun" className="text-[11px] font-semibold text-gold-700 underline underline-offset-2">
+              Akun & Premium
             </Link>
           </div>
         </div>
@@ -264,7 +264,7 @@ export function Workspace({ id }: { id: string }) {
               onKembangkan={() => setTab("rujukan")}
             />
           )}
-          {tab === "istilah" && <IstilahTab p={proyek} ubah={ubah} />}
+          {tab === "bahasa" && <BahasaTab p={proyek} ubah={ubah} />}
           {tab === "rujukan" && <RefTab p={proyek} ubah={ubah} />}
           {tab === "periksa" && <AuditTab p={proyek} ubah={ubah} bagian={bagian} />}
           {tab === "ekspor" && <ExportTab p={proyek} onBuka={bukaBagian} />}

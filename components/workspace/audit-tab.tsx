@@ -8,6 +8,8 @@ import type { Project } from "@/lib/engine/project";
 import { IconCheck, IconSparkle } from "@/components/icons";
 import { Note, Stat } from "@/components/ui";
 import { PemeriksaanSitasiPanel } from "@/components/workspace/pemeriksaan-sitasi-panel";
+import { AlatOrtografi } from "@/components/workspace/alat-ortografi";
+import { AlatSidang } from "@/components/workspace/alat-sidang";
 
 const LEVEL: Record<string, string> = {
   kritis: "bg-red-50 text-red-700 border-red-200",
@@ -241,6 +243,27 @@ export function AuditTab({
       </div>
 
       <PemeriksaanSitasiPanel p={p} ubah={ubah} />
+
+      {/* Panel periksa tambahan (rombakan 18 Nov 2026): pemeriksa
+          ortografi tempel-bebas dan simulasi sidang dulu berdiri di
+          halaman /alat; kini menjadi panel di tab Periksa. */}
+      <details className="rounded-xl border border-ink-900/10 bg-white/70 px-4 py-3">
+        <summary className="cursor-pointer text-[12.5px] font-semibold text-ink-900">
+          Pemeriksa ortografi (tempel teks bebas)
+        </summary>
+        <div className="mt-3">
+          <AlatOrtografi />
+        </div>
+      </details>
+
+      <details className="rounded-xl border border-ink-900/10 bg-white/70 px-4 py-3">
+        <summary className="cursor-pointer text-[12.5px] font-semibold text-ink-900">
+          Simulasi sidang
+        </summary>
+        <div className="mt-3">
+          <AlatSidang />
+        </div>
+      </details>
     </div>
   );
 }

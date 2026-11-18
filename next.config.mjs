@@ -79,6 +79,17 @@ const nextConfig = {
       },
     ];
   },
+  // Pengalihan halaman yang dibubarkan pada rombakan 18 Nov 2026:
+  // /khalfiyah menjadi panel di tab Tulis ruang kerja, /alat dibubarkan
+  // ke tab Bahasa dan Periksa, /premium menjadi satu rumah di /akun.
+  // 307 (bukan 308) selama masa peralihan cadangan.
+  async redirects() {
+    return [
+      { source: "/khalfiyah", destination: "/proyek", permanent: false },
+      { source: "/alat", destination: "/proyek", permanent: false },
+      { source: "/premium", destination: "/akun", permanent: false },
+    ];
+  },
 };
 
 export default nextConfig;

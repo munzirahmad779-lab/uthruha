@@ -23,6 +23,7 @@ import { pecahSegmen } from "@/lib/engine/marker";
 import { BatasStrip } from "@/components/workspace/batas-strip";
 import { DRAF_DEMO_BAB1, SUMBER_DEMO_BAB1, kataDemo } from "@/lib/demo/draf-bab1";
 import { SerahAiPanel } from "@/components/workspace/serah-ai-panel";
+import { KhalfiyahComposer } from "@/components/workspace/khalfiyah-composer";
 import type { KonteksKembangkan } from "@/lib/engine/ai-handoff";
 
 // Kelas id sama dengan POLA di marker.ts (tanpa spasi/kurung/pipa).
@@ -818,6 +819,35 @@ export function TulisTab({
               );
             })()}
           </div>
+        )}
+
+        {bagian === "khalfiya" && (
+          <details className="mt-3 rounded-xl border border-ink-900/10 bg-white/60 px-3 py-2">
+            <summary className="cursor-pointer text-[12.5px] font-semibold text-ink-900">
+              Susun latar belakang dari judul (Khalfiyah Al-Bahts)
+            </summary>
+            <p className="mt-1.5 text-[12px] leading-relaxed text-ink-600">
+              Panel yang sama dengan halaman Khalfiyah lama, kini tinggal di sini: bedah judul
+              menjadi 3 klaster, kumpulkan jurnal dan maraji&apos; per klaster, lalu sisipkan
+              narasi hasilnya langsung ke draf bagian ini.
+            </p>
+            <div className="mt-2">
+              <KhalfiyahComposer
+                ringkas
+                judulAwal={p.judulAr || p.topikAr || ""}
+                onSisipNarasi={(narasi) => {
+                  const lama = (p.draf[bagian] ?? "").trim();
+                  ubah({
+                    draf: {
+                      ...p.draf,
+                      [bagian]: lama ? `${lama}\n\n${narasi}` : narasi,
+                    },
+                  });
+                  setPesanPasang("Narasi khalfiyah disisipkan ke draf Latar Belakang.");
+                }}
+              />
+            </div>
+          </details>
         )}
 
         {aktif?.pemicu && aktif.pemicu.length > 0 && (

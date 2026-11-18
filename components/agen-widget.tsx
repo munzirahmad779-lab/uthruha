@@ -124,10 +124,11 @@ export function AgenWidget() {
               <p className="text-sm leading-relaxed text-ink-700">
                 Chat agen dengan jawaban AI instan adalah fitur <strong>Premium</strong>.
                 Lapis gratis tetap bisa memakai seluruh ruang kerja dan bot Telegram
-                (@Deepmusee_bot) untuk bertanya.
+                (@Deepmusee_bot) untuk bertanya. Status akun dan Premium kini satu rumah di
+                halaman Akun.
               </p>
-              <a href="/premium" className="btn-primary">
-                Lihat Premium — Rp10.000/bulan
+              <a href="/akun" className="btn-primary">
+                Buka halaman Akun & Premium
               </a>
               {tier === "tamu" && (
                 <p className="text-xs text-ink-400">Anda belum masuk dengan Google.</p>

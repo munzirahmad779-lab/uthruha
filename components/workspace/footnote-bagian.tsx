@@ -308,7 +308,7 @@ export function FootnoteBagian({
           yang memuat data, AI menyusun kalimat kunci, mencari rujukan di web, dan footnote
           langsung terpasang di kalimat yang tepat, tanpa dialog dan tanpa memilih sendiri.
           Lapis gratis tetap bisa memasang footnote lewat dialog <em>Pasang footnote</em>.{" "}
-          <Link href="/premium" className="font-semibold text-gold-700 underline">
+          <Link href="/akun" className="font-semibold text-gold-700 underline">
             Lihat Premium
           </Link>
         </p>

@@ -4,8 +4,21 @@ import { useState } from "react";
 import type { HasilKhalfiyah } from "@/lib/engine/khalfiyah";
 import { SerahAiPanel } from "@/components/workspace/serah-ai-panel";
 
-export function KhalfiyahComposer() {
-  const [judul, setJudul] = useState("");
+export function KhalfiyahComposer({
+  judulAwal,
+  onSisipNarasi,
+  ringkas = false,
+}: {
+  /** Judul terisi awal (dari proyek, saat dipasang sebagai panel di tab Tulis). */
+  judulAwal?: string;
+  /** Dipanggil tombol "Sisipkan ke draf": narasi lengkap diserahkan ke
+   *  pemilik panel (tab Tulis) untuk dimasukkan ke draf bagian. Tanpa
+   *  prop ini komposer berjalan mandiri seperti semula. */
+  onSisipNarasi?: (teks: string) => void;
+  /** Mode panel: tanpa kepala besar halaman. */
+  ringkas?: boolean;
+} = {}) {
+  const [judul, setJudul] = useState(judulAwal ?? "");
   const [loading, setLoading] = useState(false);
   const [hasil, setHasil] = useState<HasilKhalfiyah | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -45,16 +58,18 @@ export function KhalfiyahComposer() {
   };
 
   return (
-    <div className="w-full max-w-6xl mx-auto p-6 space-y-6">
+    <div className={ringkas ? "w-full space-y-6" : "w-full max-w-6xl mx-auto p-6 space-y-6"}>
       {/* Header */}
-      <div className="text-center space-y-2">
-        <h1 className="font-arabic text-3xl font-bold text-ink-900">
-          خلفية البحث (Khalfiyah Al-Bahts)
-        </h1>
-        <p className="text-ink-600">
-          Penyusunan Latar Belakang Berbasis Tri-Fokus Judul & Referensi Berlapis
-        </p>
-      </div>
+      {!ringkas && (
+        <div className="text-center space-y-2">
+          <h1 className="font-arabic text-3xl font-bold text-ink-900">
+            خلفية البحث (Khalfiyah Al-Bahts)
+          </h1>
+          <p className="text-ink-600">
+            Penyusunan Latar Belakang Berbasis Tri-Fokus Judul & Referensi Berlapis
+          </p>
+        </div>
+      )}
 
       {/* Form Input */}
       <form onSubmit={handleSubmit} className="space-y-4">
@@ -420,6 +435,15 @@ export function KhalfiyahComposer() {
 
                 {/* Action Buttons */}
                 <div className="flex flex-wrap gap-3 mt-6">
+                  {onSisipNarasi && (
+                    <button
+                      type="button"
+                      onClick={() => onSisipNarasi(hasil.narasiLengkap)}
+                      className="px-4 py-2 bg-ink-900 text-parchment-100 rounded-lg hover:bg-ink-800"
+                    >
+                      Sisipkan ke draf Latar Belakang
+                    </button>
+                  )}
                   <button
                     onClick={() => {
                       navigator.clipboard.writeText(hasil.narasiLengkap);
