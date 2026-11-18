@@ -204,13 +204,16 @@ export function dekonstruksiHeuristik(judul: string): KlasterJudul {
  * Mengembalikan HasilDekonstruksi yang mencakup metadata metode
  * agar UI bisa menampilkan apakah hasil berasal dari LLM atau heuristik.
  */
-export async function dekonstruksiJudul(judul: string): Promise<HasilDekonstruksi> {
+export async function dekonstruksiJudul(
+  judul: string,
+  opsi?: import("@/lib/refs/llm/penyedia").OpsiLLM,
+): Promise<HasilDekonstruksi> {
   const judulBersih = judul.trim();
   if (!judulBersih) {
     throw new Error("Judul tidak boleh kosong");
   }
 
-  return dekonstruksiLLM(judulBersih, () => dekonstruksiHeuristik(judulBersih));
+  return dekonstruksiLLM(judulBersih, () => dekonstruksiHeuristik(judulBersih), opsi);
 }
 
 /**

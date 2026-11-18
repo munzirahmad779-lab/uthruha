@@ -22,9 +22,12 @@ import type { RefHit } from "@/lib/refs/types";
 /**
  * Workflow lengkap penyusunan Khalfiyah Al-Bahts.
  */
-export async function susunKhalfiyah(judul: string): Promise<HasilKhalfiyah> {
+export async function susunKhalfiyah(
+  judul: string,
+  opsiLLM?: import("@/lib/refs/llm/penyedia").OpsiLLM,
+): Promise<HasilKhalfiyah> {
   // Tahap 1: Dekonstruksi judul menjadi 3 klaster (LLM first, heuristik fallback)
-  const hasilDekonstruksi = await dekonstruksiJudul(judul);
+  const hasilDekonstruksi = await dekonstruksiJudul(judul, opsiLLM);
   const klaster = hasilDekonstruksi.klaster;
 
   // Tahap 2: Agregasi jurnal per klaster (deterministik web)
@@ -106,10 +109,13 @@ export async function susunKhalfiyah(judul: string): Promise<HasilKhalfiyah> {
 /**
  * Versi incremental: susun khalfiyah per tahap untuk UI streaming.
  */
-export async function* susunKhalfiyahStreaming(judul: string) {
+export async function* susunKhalfiyahStreaming(
+  judul: string,
+  opsiLLM?: import("@/lib/refs/llm/penyedia").OpsiLLM,
+) {
   // Tahap 1
   yield { tahap: "dekonstruksi", status: "mulai" };
-  const hasilDekonstruksi = await dekonstruksiJudul(judul);
+  const hasilDekonstruksi = await dekonstruksiJudul(judul, opsiLLM);
   const klaster = hasilDekonstruksi.klaster;
   yield {
     tahap: "dekonstruksi",

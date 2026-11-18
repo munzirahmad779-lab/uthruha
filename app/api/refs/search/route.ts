@@ -106,6 +106,20 @@ export async function POST(req: Request) {
     }
   }
 
+  // BYOK (rombakan 18 Nov 2026): opsi kunci pribadi dihitung SEKALI di
+  // sini dan dipakai dua tempat — tahap ekstraksi istilah di dalam
+  // cariRujukan dan gerbang relevansi di bawah. Akun mahasiswa tanpa
+  // kunci pribadi ditolak sebelum pekerjaan AI apa pun berjalan; dulu
+  // tahap ekstraksi istilah diam-diam memakai kolam pemilik.
+  const { opsiKolamUntuk, PESAN_PERLU_KUNCI } = await import("@/lib/server/kunci-pribadi");
+  const opsiP = await opsiKolamUntuk(u).catch(() => null);
+  if (opsiP?.perluIsiKunci) {
+    return NextResponse.json(
+      { error: PESAN_PERLU_KUNCI, kode: "KUNCI_PRIBADI" },
+      { status: 403 },
+    );
+  }
+
   try {
     const mode = body.mode === "konsep" ? "konsep" : "kata";
     const kunciLLM = typeof body.kunciLLM === "string" ? body.kunciLLM.trim() : undefined;
@@ -125,6 +139,9 @@ export async function POST(req: Request) {
       penyediaLLM,
       kunciLLM,
       premium: tierEfektif(u) === "premium",
+      ...(opsiP?.pribadi ? { llmPribadi: opsiP.pribadi } : {}),
+      ...(opsiP?.wajibPribadi ? { llmWajibPribadi: true } : {}),
+      ...(opsiP?.pinjaman ? { llmPinjaman: opsiP.pinjaman } : {}),
       konsepKustom: Array.isArray(body.konsepKustom)
         ? body.konsepKustom.filter((s) => typeof s === "string" && s.trim())
         : undefined,
@@ -160,8 +177,7 @@ export async function POST(req: Request) {
       };
       const kunciDari = (h: (typeof hasil.hasil)[number]) =>
         `${h.kitab.replace(/^\[[^\]]*\]\s*/, "").trim().toLowerCase()}|${(h.penerbit ?? "").trim().toLowerCase()}`;
-      const { opsiKolamUntuk } = await import("@/lib/server/kunci-pribadi");
-      const opsiP = await opsiKolamUntuk(u).catch(() => null);
+      // opsiP dihitung sekali di awal handler (dipakai juga ekstraksi istilah).
       const bisaNilaiModel =
         tierEfektif(u) === "premium" ||
         Boolean(opsiP?.pribadi) ||

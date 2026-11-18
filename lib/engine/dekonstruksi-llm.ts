@@ -158,6 +158,7 @@ export interface HasilDekonstruksi {
 export async function dekonstruksiLLM(
   judul: string,
   heuristikFallback: () => KlasterJudul,
+  opsi?: import("@/lib/refs/llm/penyedia").OpsiLLM,
 ): Promise<HasilDekonstruksi> {
   const prompt = buatPrompt(judul);
 
@@ -165,6 +166,9 @@ export async function dekonstruksiLLM(
     const { hasil, dicoba } = await panggilLLM(prompt, {
       batasMs: 15000,
       maksToken: 500,
+      // BYOK pemanggil diteruskan apa adanya (rombakan 18 Nov 2026):
+      // tanpa ini dekonstruksi judul akun mahasiswa memakai kolam pemilik.
+      ...(opsi ?? {}),
     });
 
     if (!hasil) {

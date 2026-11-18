@@ -23,6 +23,13 @@ export interface HasilLLM {
   model: string;
 }
 
+/** Kunci pribadi satu pengguna (BYOK) — bentuk sama dengan opsi kolam. */
+export interface KunciPribadiLLM {
+  userId: string;
+  gemini?: string;
+  groq?: string;
+}
+
 export interface OpsiLLM {
   batasMs?: number;
   maksToken?: number;
@@ -30,6 +37,20 @@ export interface OpsiLLM {
   kunci?: string;
   /** Pemanggil Premium terverifikasi: kolam mencoba kunci premium lebih dulu. */
   premium?: boolean;
+  /**
+   * Kunci pribadi pemanggil (BYOK, dari lib/server/kunci-pribadi.ts lewat
+   * opsiKolamUntuk). Diteruskan ke kolam persis seperti rute AI lain.
+   */
+  pribadi?: KunciPribadiLLM;
+  /**
+   * True = akun mahasiswa: HANYA kunci pribadi (dan pinjaman kelompok)
+   * yang boleh dipakai. Rantai penyedia env dan kolam pemilik TIDAK
+   * pernah dicoba pada mode ini (perbaikan kebocoran BYOK, rombakan
+   * 18 Nov 2026).
+   */
+  wajibPribadi?: boolean;
+  /** Kunci pinjaman kelompok untuk mode wajibPribadi. */
+  pinjaman?: KunciPribadiLLM[];
 }
 
 export interface Penyedia {
@@ -300,6 +321,8 @@ export async function panggilLLM(
   // Fase 3 (H): coba KOLAM KUNCI server lebih dulu (rotasi banyak kunci +
   // failover Gemini → Groq), kecuali pemanggil membatasi penyedia tertentu
   // atau memberi kunci sendiri. Rantai PENYEDIA lama tetap jadi cadangan.
+  // Opsi BYOK pemanggil (pribadi/wajibPribadi/pinjaman) WAJIB diteruskan:
+  // tanpa itu akun mahasiswa diam-diam memakai kolam pemilik di jalur ini.
   if (!opsi.hanya?.length && !opsi.kunci) {
     try {
       const { panggilKolam } = await import("@/lib/server/kolam");
@@ -307,6 +330,9 @@ export async function panggilLLM(
         pengguna: prompt,
         maksToken: opsi.maksToken ?? 220,
         premium: opsi.premium ?? false,
+        ...(opsi.pribadi ? { pribadi: opsi.pribadi } : {}),
+        ...(opsi.wajibPribadi ? { wajibPribadi: true } : {}),
+        ...(opsi.pinjaman ? { pinjaman: opsi.pinjaman } : {}),
       });
       if (hasil.teks.trim()) {
         return {
@@ -320,6 +346,16 @@ export async function panggilLLM(
         alasan: e instanceof Error ? e.message.slice(0, 80) : "gagal",
       });
     }
+  }
+  // Mode wajibPribadi (akun mahasiswa): berhenti di sini. Rantai PENYEDIA
+  // di bawah memakai kunci env pemilik; mencobanya berarti membocorkan
+  // kolam pemilik ke akun yang wajib memakai kunci sendiri.
+  if (opsi.wajibPribadi && !opsi.kunci) {
+    dicoba.push({
+      penyedia: "rantai-env",
+      alasan: "dilewati: akun mahasiswa hanya boleh memakai kunci pribadi",
+    });
+    return { hasil: null, dicoba };
   }
   const urutan = opsi.hanya?.length
     ? opsi.hanya

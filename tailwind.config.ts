@@ -33,6 +33,7 @@ const config: Config = {
           400: "#e3b356",
           500: "#d9a441",
           600: "#b4832c",
+          700: "#946b24",
         },
         parchment: {
           50: "#faf6eb",

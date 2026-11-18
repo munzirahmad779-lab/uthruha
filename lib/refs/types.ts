@@ -146,6 +146,18 @@ export interface SearchRequest {
   topikAr?: string;
   /** Diisi SERVER dari sesi (bukan dari klien): pemanggil Premium terverifikasi. */
   premium?: boolean;
+  /**
+   * Diisi SERVER dari sesi (bukan dari klien): kunci pribadi pemanggil
+   * (BYOK) untuk tahap ekstraksi istilah LLM. Tanpa bidang ini tahap itu
+   * jatuh ke kolam pemilik — kebocoran BYOK yang diperbaiki pada
+   * rombakan 18 Nov 2026.
+   */
+  llmPribadi?: { userId: string; gemini?: string; groq?: string };
+  /** Diisi SERVER: true = akun mahasiswa, ekstraksi istilah hanya boleh
+   *  memakai kunci pribadi/pinjaman, tidak pernah kolam pemilik. */
+  llmWajibPribadi?: boolean;
+  /** Diisi SERVER: kunci pinjaman kelompok untuk mode wajib pribadi. */
+  llmPinjaman?: { userId: string; gemini?: string; groq?: string }[];
 }
 
 export interface SearchResponse {

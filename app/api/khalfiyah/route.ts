@@ -71,6 +71,27 @@ export async function POST(req: Request) {
     );
   }
 
+  // BYOK (rombakan 18 Nov 2026): akun mahasiswa wajib kunci pribadi di
+  // rute ini juga. Pemeriksaan SEBELUM tembolok judul — hasil tembolok
+  // disusun memakai panggilan AI, jadi menyajikannya ke akun tanpa
+  // kunci sama saja memberi hasil kolam pemilik. Opsi kunci diteruskan
+  // ke dekonstruksi judul di dalam alur.
+  const { opsiKolamUntuk, PESAN_PERLU_KUNCI } = await import("@/lib/server/kunci-pribadi");
+  const { tierEfektif } = await import("@/lib/server/identitas");
+  const opsiP = await opsiKolamUntuk(u).catch(() => null);
+  if (opsiP?.perluIsiKunci) {
+    return NextResponse.json(
+      { error: PESAN_PERLU_KUNCI, kode: "KUNCI_PRIBADI" },
+      { status: 403 },
+    );
+  }
+  const opsiLLM = {
+    premium: tierEfektif(u) === "premium",
+    ...(opsiP?.pribadi ? { pribadi: opsiP.pribadi } : {}),
+    ...(opsiP?.wajibPribadi ? { wajibPribadi: true as const } : {}),
+    ...(opsiP?.pinjaman ? { pinjaman: opsiP.pinjaman } : {}),
+  };
+
   let body: { judul?: unknown };
   try {
     body = (await req.json()) as { judul?: unknown };
@@ -134,7 +155,7 @@ export async function POST(req: Request) {
   }
 
   try {
-    const hasil = await susunKhalfiyah(judul);
+    const hasil = await susunKhalfiyah(judul, opsiLLM);
     await simpan("tembolok", { id: idCache, hasil, dibuat: new Date().toISOString() }).catch(() => undefined);
     return NextResponse.json(hasil, {
       headers: { "Cache-Control": "public, max-age=86400" },

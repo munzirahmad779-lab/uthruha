@@ -113,6 +113,9 @@ export async function cariRujukan(req: SearchRequest): Promise<SearchResponse> {
           hanya: req.penyediaLLM,
           kunci: req.kunciLLM,
           premium: req.premium,
+          ...(req.llmPribadi ? { pribadi: req.llmPribadi } : {}),
+          ...(req.llmWajibPribadi ? { wajibPribadi: true } : {}),
+          ...(req.llmPinjaman ? { pinjaman: req.llmPinjaman } : {}),
         });
         if (!llm.gagal && llm.istilah.length > 0) {
           konsep = llm.istilah;
