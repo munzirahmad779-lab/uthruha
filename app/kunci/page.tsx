@@ -13,6 +13,7 @@ export const metadata: Metadata = {
  */
 export default function KunciPage() {
   return (
+    <div className="dark-page -mb-24">
     <div className="wrap flex min-h-[70vh] items-start justify-center py-16">
       <div className="w-full max-w-xl">
         <div className="rounded-2xl border border-ink-900/10 bg-white p-8 shadow-sm">
@@ -28,6 +29,7 @@ export default function KunciPage() {
           <KunciForm />
         </div>
       </div>
+    </div>
     </div>
   );
 }

@@ -199,7 +199,9 @@ export default function MulaiPage() {
 
   if (batasProyek) {
     return (
-      <div className="wrap py-10 sm:py-14">
+      <div className="dark-page -mb-24">
+      <div className="wrap py-8 sm:py-10">
+      <div className="rounded-[2rem] bg-parchment-50 px-5 py-8 text-ink-900 shadow-lift sm:px-8">
         <div className="mx-auto max-w-3xl">
           <span className="eyebrow">Proyek baru</span>
           <h1 className="mt-2 text-2xl font-extrabold tracking-tight text-ink-900 sm:text-3xl">
@@ -220,11 +222,15 @@ export default function MulaiPage() {
           </div>
         </div>
       </div>
+      </div>
+      </div>
     );
   }
 
   return (
-    <div className="wrap py-10 sm:py-14">
+    <div className="dark-page -mb-24">
+    <div className="wrap py-8 sm:py-10">
+    <div className="rounded-[2rem] bg-parchment-50 px-5 py-8 text-ink-900 shadow-lift sm:px-8">
       <div className="mx-auto max-w-3xl">
         <div className="flex items-center justify-between gap-4">
           <div>
@@ -696,6 +702,8 @@ export default function MulaiPage() {
           dan pemeriksa naskah.
         </p>
       </div>
+    </div>
+    </div>
     </div>
   );
 }

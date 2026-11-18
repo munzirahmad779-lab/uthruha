@@ -1,145 +1,125 @@
 import Link from "next/link";
-import { FRASA } from "@/lib/content/frasa";
-import { JURNAL } from "@/lib/content/jurnal";
-import { STRUKTUR } from "@/lib/content/struktur";
-import { KARYA_LABEL } from "@/lib/content/types";
-import {
-  IconArrowRight,
-  IconArrowUpRight,
-  IconBook,
-  IconCheck,
-  IconCompass,
-  IconDoc,
-  IconLayers,
-  IconLock,
-  IconPen,
-  IconQuote,
-  IconScale,
-  IconSearch,
-  IconShield,
-  IconTarget,
-  IconTranslate,
-} from "@/components/icons";
+import { IconArrowRight, IconCheck, IconLock } from "@/components/icons";
 
-/* ------------------------------------------------------------------ Hero */
+/**
+ * Halaman landas desain terpilih (rombakan 18 Nov 2026):
+ * kerangka AI Bridge (navy sangat gelap, gradasi senja, panel navy,
+ * huruf Inter Tight + JetBrains Mono) dengan pola Hero Bingkai Ponsel
+ * untuk bagian pahlawan (teks kiri, ponsel CSS kanan, cahaya hijau).
+ * Isi mengikuti alur menulis Pedoman Mangkoso yang menjadi pedoman
+ * bawaan web: judul, isykal, daftar isi pedoman, kalimat kunci,
+ * rujukan, footnote, periksa, ekspor.
+ */
+
+function PhoneWorkspace() {
+  return (
+    <div className="relative mx-auto w-fit">
+      <div className="phone-glow" aria-hidden />
+      <div className="phone-frame" role="img" aria-label="Contoh tampilan ruang kerja Kitabah di ponsel: daftar isi risalah mengikuti pedoman, Bab I sampai Bab IV, dengan progres penulisan.">
+        <div className="phone-notch" aria-hidden />
+        <div className="flex h-full flex-col rounded-[30px] bg-[#f5f5f7] p-4 text-left">
+          <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-neutral-500">
+            Ruang kerja
+          </p>
+          <p dir="rtl" className="mt-1.5 font-naskh text-[13px] font-semibold leading-relaxed text-neutral-900">
+            منهج الاختصار في كتب أصول التفسير
+          </p>
+          <div className="mt-3 space-y-2 text-[10.5px] font-medium text-neutral-700">
+            {[
+              ["Bab I · Pendahuluan", "Fashl mengikuti pedoman", "72%"],
+              ["Bab II · Isykal 1", "Definisi & hakikat", "45%"],
+              ["Bab III · Isykal 2", "Penjelasan rinci", "20%"],
+              ["Bab IV · Isykal 3", "Hukum & tarjih", "0%"],
+            ].map(([bab, isi, persen]) => (
+              <div key={bab} className="rounded-xl bg-white p-2.5 shadow-sm">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-semibold text-neutral-900">{bab}</span>
+                  <span className="font-mono text-[9px] text-neutral-500">{persen}</span>
+                </div>
+                <p className="mt-0.5 text-neutral-500">{isi}</p>
+                <div className="mt-1.5 h-1 overflow-hidden rounded-full bg-neutral-200">
+                  <div
+                    className="h-full rounded-full bg-segar-500"
+                    style={{ width: persen }}
+                  />
+                </div>
+              </div>
+            ))}
+          </div>
+          <div className="mt-auto rounded-xl bg-navy-950 p-3 text-center text-[11px] font-semibold text-white">
+            Pasang footnote dari rujukan nyata
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 export function Hero() {
   return (
     <section className="relative overflow-hidden">
-      <div className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute inset-0 pattern-geo opacity-[0.25]" />
-      </div>
-
-      <div className="wrap grid gap-14 py-16 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:py-24">
+      <div className="wrap grid items-center gap-12 pb-16 pt-12 sm:pt-16 lg:grid-cols-2 lg:pb-24">
         <div>
-          <span className="eyebrow">
+          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-lav-400">
             Ruang kerja karya ilmiah berbahasa Arab
-          </span>
-
-          <h1 className="mt-5 text-4xl font-extrabold leading-[1.12] tracking-tight text-ink-900 sm:text-5xl lg:text-[3.4rem]">
-            Dari topik yang masih kabur, jadi naskah Arab yang{" "}
-            <span className="relative whitespace-nowrap">
-              <span className="relative z-10">siap dibimbing.</span>
-              <span className="absolute inset-x-0 bottom-1 z-0 h-3 bg-gold-300/60" />
-            </span>
+          </p>
+          <h1 className="mt-4 font-tight text-4xl font-bold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-[3.4rem]">
+            Menulis risalah mengikuti pedoman,{" "}
+            <span className="grad-text">bab demi bab.</span>
           </h1>
-
-          <p className="mt-6 max-w-xl text-[15px] leading-relaxed text-ink-700 sm:text-base">
-            Skripsi, tesis, disertasi, dan artikel jurnal berbahasa Arab punya aturan
-            mainnya sendiri: struktur <span className="font-arabic">الباب الأول</span>…,
-            istilah yang harus konsisten, ortografi yang tidak ditangkap pemeriksa ejaan,
-            dan sitasi gaya <span className="font-arabic">الحواشي</span>. Kitabah
-            menyiapkan kerangkanya. Anda yang mengisi datanya.
+          <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-lav-300">
+            Kitabah menyusun daftar isi dari judul Anda mengikuti Pedoman Mangkoso sebagai
+            pedoman bawaan: Bab I berisi fashl pedoman, Bab II menjawab isykal pertama, Bab III
+            isykal kedua, Bab IV isykal ketiga. Kalimat kunci disusun per bab, rujukan dicari
+            dari sumber nyata, footnote terpasang di tempatnya, dan naskah diperiksa sebelum
+            diekspor ke DOCX.
           </p>
-
-          <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-ink-700 sm:text-base">
-            Alurnya mengikuti cara penelitian disusun: dari judul menjadi kalimat kunci,
-            lalu khalfiyah al-bahts; pencarian rujukan kitab dan jurnal yang terverifikasi
-            DOI/ISBN; footnote mengikuti pedoman kampus; dan ekspor ke Word (.docx).
-          </p>
-
-          <p className="mt-5 font-display text-lg italic text-gold-700">
-            &ldquo;Menulis dengan Adab, Merujuk dengan Benar.&rdquo;
-          </p>
-
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            <Link href="/masuk?lanjut=/proyek" className="btn-gold">
-              Masuk
+          <div className="mt-7 flex flex-wrap items-center gap-3">
+            <Link href="/mulai" className="btn-senja">
+              <IconLock className="h-4 w-4" aria-label="Perlu masuk" />
+              Mulai menulis
               <IconArrowRight className="h-4 w-4" />
             </Link>
-            <Link href="/panduan" className="btn-ghost">
-              Lihat panduan
+            <Link href="#cara-kerja" className="btn-dark-ghost">
+              Lihat cara kerja
             </Link>
           </div>
-
-          <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-xs text-ink-600">
+          <ul className="mt-8 space-y-2 text-[13px] text-lav-300">
             {[
-              "Kunci gratis lewat WhatsApp",
-              "Draf tersimpan di peramban Anda",
-              "Ekspor .docx siap RTL",
+              "Isi naskah tersimpan di peramban Anda sendiri, bukan di server",
+              "Pedoman Mangkoso terpasang sebagai pedoman bawaan web",
+              "Rujukan hanya dari sumber yang bisa Anda buka dan periksa",
             ].map((t) => (
-              <li key={t} className="inline-flex items-center gap-1.5">
-                <IconCheck className="h-3.5 w-3.5 text-gold-600" />
+              <li key={t} className="flex items-start gap-2">
+                <IconCheck className="mt-0.5 h-4 w-4 shrink-0 text-segar-400" />
                 {t}
               </li>
             ))}
           </ul>
         </div>
+        <PhoneWorkspace />
+      </div>
 
-        <div className="relative lg:justify-self-end">
-          <div className="absolute -right-2 -top-5 z-20 hidden rounded-full border border-gold-500/40 bg-parchment-50 px-3 py-1 text-[11px] font-semibold text-ink-700 shadow-card sm:block">
-            <span className="font-arabic">خلفية البحث</span> · 900 kata
-          </div>
-
-          <div className="card relative w-full max-w-md overflow-hidden p-0">
-            <div className="flex items-center justify-between border-b border-ink-900/10 bg-parchment-100/80 px-5 py-3">
-              <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-ink-600">
-                مسودة البحث · Contoh draf
-              </span>
-              <span className="chip !border-gold-500/30 !bg-gold-100/60 !text-ink-700">
-                <IconPen className="h-3.5 w-3.5" /> tesis · kualitatif
-              </span>
-            </div>
-
-            <div className="px-5 py-5">
-              <p className="body-ar text-[15px] leading-loose" dir="rtl">
-                إِنَّ الحمد لله، والصلاة والسلام على رسول الله. أمّا بعد، فإنّ موضوع{" "}
-                <span className="rounded bg-gold-200/50 px-1">تعليم اللغة العربية</span>{" "}
-                من الموضوعات التي تستحق النظر العلمي المتأنّي، لما يترتب عليها من آثار
-                مباشرة في واقع المتعلمين…
-              </p>
-              <div className="mt-5 space-y-2.5">
-                {[
-                  { ar: "خلفية البحث", kata: "٩٠٠", isi: 100 },
-                  { ar: "تحديد المشكلة", kata: "٢٢٠", isi: 100 },
-                  { ar: "الإطار النظري", kata: "١١٠٠", isi: 62 },
-                  { ar: "الدراسات السابقة", kata: "٩٠٠", isi: 18 },
-                ].map((r) => (
-                  <div key={r.ar} className="flex items-center gap-3">
-                    <span className="w-36 shrink-0 text-right font-arabic text-[13px] text-ink-800" dir="rtl">
-                      {r.ar}
-                    </span>
-                    <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-ink-900/10">
-                      <span
-                        className="block h-full rounded-full bg-gold-500"
-                        style={{ width: `${r.isi}%` }}
-                      />
-                    </span>
-                    <span className="w-16 shrink-0 text-left text-[10px] font-medium text-ink-500">
-                      {r.kata} kata
-                    </span>
-                  </div>
-                ))}
+      {/* Diagram bercabang: satu judul menjadi tiga isykal, tiap isykal satu bab. */}
+      <div className="wrap pb-16 lg:pb-20">
+        <div className="panel-dark p-5 sm:p-6">
+          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-lav-400">
+            Dari judul menjadi susunan bab
+          </p>
+          <div className="mt-4 grid gap-3 md:grid-cols-3">
+            {[
+              ["Isykal 1", "Bab II", "Definisi luas istilah kunci judul, hakikat persoalan, pembahasan lanjutan. Tarjih hanya antar definisi."],
+              ["Isykal 2", "Bab III", "Penjelasan rinci persoalan kedua, tanpa tarjih penulis."],
+              ["Isykal 3", "Bab IV", "Hukum dan tarjih penulis sebagai produk akhir penelitian."],
+            ].map(([isykal, bab, isi]) => (
+              <div key={bab} className="rounded-2xl border border-white/10 bg-navy-950/60 p-4">
+                <p className="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.18em] text-lav-400">
+                  <span>{isykal}</span>
+                  <span className="text-senja-pink">{bab}</span>
+                </p>
+                <p className="mt-2 text-[13px] leading-relaxed text-lav-200">{isi}</p>
               </div>
-            </div>
-
-            <div className="flex items-center justify-between border-t border-ink-900/10 bg-ink-900 px-5 py-3 text-[11px] text-parchment-200/80">
-              <span className="inline-flex items-center gap-1.5">
-                <IconShield className="h-3.5 w-3.5 text-gold-300" />
-                Setiap klaim perlu sumber asli
-              </span>
-              <span className="font-arabic text-parchment-100">كِتَابَة</span>
-            </div>
+            ))}
           </div>
         </div>
       </div>
@@ -147,588 +127,162 @@ export function Hero() {
   );
 }
 
-/* --------------------------------------------------------------- Masalah */
-
-const MASALAH = [
-  {
-    judul: "Template babnya tidak sama",
-    ar: "هيكل البحث",
-    isi: "Panduan penulisan umum memakai Chapter 1–5. Naskah Arab memakai الباب الأول sampai الباب الخامس, dengan bagian مثل خلفية البحث dan تحديد المصطلحات yang tidak punya padanan langsung.",
-  },
-  {
-    judul: "Istilah berubah di tiap bab",
-    ar: "اتساق المصطلحات",
-    isi: "Satu istilah Indonesia diterjemahkan jadi tiga bentuk Arab yang berbeda di bab I, III, dan IV. Penguji akan menanyakannya satu per satu.",
-  },
-  {
-    judul: "Pemeriksa ejaan tidak menolong",
-    ar: "الإملاء",
-    isi: "Kesalahan ة/ه, hamzah, dan tanda baca Arab lolos dari Word. Yang tertangkap justru kata asing yang sebenarnya benar.",
-  },
-  {
-    judul: "Sitasi Arab punya aturannya",
-    ar: "الحواشي والمراجع",
-    isi: "Catatan kaki menyebut تحقيق، الطبعة، ج، dan ص, bukan hanya penulis–tahun. Daftar rujukan juga diurutkan dengan kaidah Arab.",
-  },
-];
-
-const NOMOR_ARAB = ["٠١", "٠٢", "٠٣", "٠٤"];
-
-export function Masalah() {
-  return (
-    <section className="wrap py-10 sm:py-20">
-      <div className="max-w-2xl">
-        <h2 className="text-3xl font-extrabold tracking-tight text-ink-900 sm:text-[2.4rem]">
-          Masalahnya jarang pada bahasa Arabnya.
-        </h2>
-        <p className="mt-4 text-[15px] leading-relaxed text-ink-700">
-          Sebagian besar mahasiswa sudah bisa membaca dan menulis Arab. Yang membuat
-          naskah tertahan adalah hal-hal teknis yang tidak diajarkan seragam: struktur
-          bab, konsistensi istilah, ortografi, dan sitasi.
-        </p>
-      </div>
-
-      <div className="mt-10 grid sm:grid-cols-2">
-        {MASALAH.map((m, i) => (
-          <div
-            key={m.judul}
-            className="border-t border-ink-900/10 py-6 sm:odd:pr-10 sm:even:border-l sm:even:border-ink-900/10 sm:even:pl-10"
-          >
-            <div className="flex items-baseline justify-between gap-4">
-              <span className="font-display text-[26px] font-semibold leading-none text-gold-700">
-                {NOMOR_ARAB[i]}
-              </span>
-              <span className="font-arabic text-sm text-ink-400" dir="rtl">
-                {m.ar}
-              </span>
-            </div>
-            <h3 className="mt-3 text-lg font-bold text-ink-900">{m.judul}</h3>
-            <p className="mt-2 text-sm leading-relaxed text-ink-700">{m.isi}</p>
-          </div>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-/* ------------------------------------------------------------- Cara kerja */
-
 const LANGKAH = [
   {
-    no: "٠١",
-    judul: "Petakan topik",
-    ar: "تحديد الموضوع",
-    isi: "Jawab lima pertanyaan pemicu: jenis karya, bidang, metode, fenomena, dan lokasi penelitian. Hasilnya menjadi konteks kerja Anda.",
-    tautan: "/mulai",
-    label: "Mulai proyek",
+    no: "01",
+    judul: "Judul dan isykal",
+    isi: "Tulis judul risalah, pilih pedoman (Mangkoso terpilih sebagai bawaan), dan susun maksimal 3 isykal. Judul yang belum memenuhi syarat tidak bisa lanjut.",
   },
   {
-    no: "٠٢",
-    judul: "Susun struktur",
-    ar: "بناء الهيكل",
-    isi: "Struktur bab tersusun otomatis mengikuti jenis karya dan metode, termasuk bagian yang hanya berlaku untuk kuantitatif.",
-    tautan: "/panduan#struktur",
-    label: "Lihat struktur",
+    no: "02",
+    judul: "Daftar isi mengikuti pedoman",
+    isi: "Daftar isi bab tersusun otomatis dari judul dan template pedoman, lalu terpasang di tab Struktur: Bab I dengan fashl pedoman, Bab II sampai IV menjawab isykal satu per satu, ditutup khatimah.",
   },
   {
-    no: "٠٣",
-    judul: "Tulis per bagian",
-    ar: "الكتابة",
-    isi: "Setiap bagian punya panduan, pertanyaan pemicu, target kata, dan pola kalimat akademik Arab yang bisa Anda adaptasi.",
-    tautan: "/proyek",
-    label: "Buka ruang kerja",
+    no: "03",
+    judul: "Kalimat kunci dan rujukan",
+    isi: "Untuk tiap bab, Kitabah mengusulkan kata kunci lalu 3 kalimat kunci yang bisa Anda kunci agar tidak tertimpa. Rujukan dicari dari kalimat kunci itu, termasuk dari DOI, dan temuan disimpan di kotak temuan bab.",
   },
   {
-    no: "٠٤",
-    judul: "Periksa & ekspor",
-    ar: "المراجعة والتصدير",
-    isi: "Cek ortografi, konsistensi istilah, dan sitasi. Lalu unduh sebagai .docx berformat RTL yang bisa langsung diedit di Word.",
-    tautan: "/alat#ortografi",
-    label: "Coba pemeriksa",
+    no: "04",
+    judul: "Tulis, periksa, ekspor",
+    isi: "Tulis per bagian di tab Tulis dan pasang footnote di tempatnya (aturan alur: minimal 2 footnote per paragraf dari sumber nyata). Tab Periksa menghitung kata per bagian dan memeriksa gerbang mutu rujukan. Selesai: ekspor DOCX, daftar pustaka, dan tabel verifikasi.",
   },
 ];
 
 export function CaraKerja() {
   return (
-    <section id="cara-kerja" className="border-y border-ink-900/10 bg-parchment-100/60">
-      <div className="wrap py-10 sm:py-20">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div className="max-w-xl">
-            <h2 className="text-3xl font-extrabold tracking-tight text-ink-900 sm:text-[2.4rem]">
-              Empat langkah, satu naskah.
-            </h2>
-          </div>
-          <p className="max-w-sm text-sm leading-relaxed text-ink-600">
-            Semua modul memakai konteks proyek yang sama, jadi Anda tidak perlu
-            menjelaskan ulang penelitian Anda setiap kali berpindah bagian.
-          </p>
-        </div>
-
-        <div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-          {LANGKAH.map((l) => (
-            <div key={l.no} className="relative rounded-2xl border border-ink-900/10 bg-white/70 p-6">
-              <div className="flex items-baseline justify-between">
-                <span className="font-display text-3xl font-semibold text-gold-600">{l.no}</span>
-                <span className="font-arabic text-xs text-ink-400" dir="rtl">
-                  {l.ar}
-                </span>
-              </div>
-              <h3 className="mt-3 text-base font-bold text-ink-900">{l.judul}</h3>
-              <p className="mt-2 text-[13px] leading-relaxed text-ink-700">{l.isi}</p>
-              <Link
-                href={l.tautan}
-                className="mt-4 inline-flex items-center gap-1 text-[12px] font-semibold text-ink-700 hover:text-gold-600"
-              >
-                <IconLock className="h-3.5 w-3.5 text-ink-400" aria-label="Perlu masuk" />
-                {l.label}
-                <IconArrowRight className="h-3.5 w-3.5" />
-              </Link>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ------------------------------------------------------------------ Fitur */
-
-const FITUR = [
-  {
-    ikon: IconLayers,
-    judul: "Struktur bab versi Arab",
-    ar: "هيكل الأبواب",
-    isi: "Lima bab dengan sub-bagian berbahasa Arab, target kata per bagian, dan penanda bagian yang butuh data lapangan.",
-    href: "/panduan#struktur",
-  },
-  {
-    ikon: IconPen,
-    judul: "Bank frasa akademik",
-    ar: "عبارات أكاديمية",
-    isi: `${FRASA.length} pola kalimat Arab untuk membuka, membandingkan, menyimpulkan, dan mengutip, sudah dipetakan per bagian naskah.`,
-    href: "/alat#frasa",
-  },
-  {
-    ikon: IconSearch,
-    judul: "Pemeriksa ortografi",
-    ar: "تدقيق إملائي",
-    isi: "Menangkap ة/ه, hamzah yang hilang, kata terulang, spasi sebelum tanda baca, dan tanda baca Latin di dalam teks Arab.",
-    href: "/alat#ortografi",
-  },
-  {
-    ikon: IconTranslate,
-    judul: "Transliterasi dua arah",
-    ar: "النقل الحرفي",
-    isi: "Nama dan istilah Latin ke huruf Arab (dan sebaliknya), dengan mode akademik untuk istilah dan mode fonetis untuk nama Indonesia.",
-    href: "/alat#transliterasi",
-  },
-  {
-    ikon: IconBook,
-    judul: "Kamus istilah & konsistensi",
-    ar: "اتساق المصطلحات",
-    isi: "Tetapkan satu padanan Arab untuk tiap istilah, lalu periksa apakah naskah Anda memakai padanan lain di bagian lain.",
-    href: "/proyek",
-  },
-  {
-    ikon: IconQuote,
-    judul: "Sitasi & daftar rujukan",
-    ar: "التوثيق",
-    isi: "Kutipan dalam teks, catatan kaki gaya kitab, dan daftar rujukan terurut kaidah Arab, dari data yang Anda masukkan sendiri.",
-    href: "/alat#sitasi",
-  },
-  {
-    ikon: IconCompass,
-    judul: "Pemadu jurnal",
-    ar: "مطابقة المجلات",
-    isi: `${JURNAL.length} jurnal Arab dan kajian Islam, dicocokkan dengan kalimat kunci naskah Anda, lengkap dengan catatan yang perlu dicek.`,
-    href: "/jurnal",
-  },
-  {
-    ikon: IconTarget,
-    judul: "Simulasi sidang",
-    ar: "أسئلة المناقشة",
-    isi: "Pertanyaan penguji yang realistis dalam bahasa Indonesia dan Arab, beserta bukti naskah yang harus Anda tunjukkan.",
-    href: "/alat#sidang",
-  },
-  {
-    ikon: IconDoc,
-    judul: "Ekspor .docx RTL",
-    ar: "تصدير الملف",
-    isi: "Unduh naskah sebagai .docx berarah kanan-ke-kiri, siap diedit di Word tanpa memasang font atau pengaturan tambahan.",
-    href: "/proyek",
-  },
-];
-
-export function Fitur() {
-  return (
-    <section id="fitur" className="wrap py-10 sm:py-20">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div className="max-w-xl">
-          <h2 className="text-3xl font-extrabold tracking-tight text-ink-900 sm:text-[2.4rem]">
-            Alat yang memang dibuat untuk naskah Arab.
-          </h2>
-        </div>
-        <p className="max-w-sm text-sm leading-relaxed text-ink-600">
-          Bukan terjemahan dari alat berbahasa Inggris. Setiap modul mengikuti konvensi
-          penulisan yang dipakai di program studi berbahasa Arab.
-        </p>
-      </div>
-
-      {FITUR.slice(0, 1).map((f) => (
-        <Link
-          key={f.judul}
-          href={f.href}
-          className="card group mt-10 flex flex-col gap-5 p-6 transition hover:border-gold-500/40 hover:shadow-lift sm:flex-row sm:items-center sm:p-8"
-        >
-          <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-ink-900 text-gold-300">
-            <f.ikon className="h-6 w-6" />
-          </span>
-          <span className="min-w-0 flex-1">
-            <span className="flex flex-wrap items-baseline justify-between gap-2">
-              <span className="text-lg font-bold text-ink-900">{f.judul}</span>
-              <span className="font-arabic text-sm text-ink-400" dir="rtl">
-                {f.ar}
-              </span>
-            </span>
-            <span className="mt-1.5 block text-sm leading-relaxed text-ink-700">{f.isi}</span>
-          </span>
-          <span className="inline-flex shrink-0 items-center gap-1 text-[12px] font-semibold text-gold-700">
-            Masuk untuk memakai <IconArrowRight className="h-3.5 w-3.5" />
-          </span>
-        </Link>
-      ))}
-
-      <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {FITUR.slice(1).map((f) => (
-          <Link
-            key={f.judul}
-            href={f.href}
-            className="card group flex flex-col p-6 transition hover:-translate-y-0.5 hover:border-gold-500/40 hover:shadow-lift"
-          >
-            <div className="flex items-start justify-between">
-              <span className="grid h-10 w-10 place-items-center rounded-xl bg-parchment-200 text-ink-800 transition group-hover:bg-ink-900 group-hover:text-gold-300">
-                <f.ikon className="h-5 w-5" />
-              </span>
-              <span className="font-arabic text-xs text-ink-400" dir="rtl">
-                {f.ar}
-              </span>
-            </div>
-            <h3 className="mt-4 text-[15px] font-bold text-ink-900">{f.judul}</h3>
-            <p className="mt-2 flex-1 text-[13px] leading-relaxed text-ink-700">{f.isi}</p>
-            <span className="mt-4 inline-flex items-center gap-1 text-[12px] font-semibold text-gold-700 opacity-0 transition group-hover:opacity-100">
-              Masuk untuk memakai <IconArrowRight className="h-3.5 w-3.5" />
-            </span>
-          </Link>
+    <section id="cara-kerja" className="wrap scroll-mt-28 pb-16 lg:pb-24">
+      <p className="eyebrow-dark">Cara kerja</p>
+      <h2 className="mt-3 max-w-2xl font-tight text-3xl font-bold tracking-tight text-white sm:text-4xl">
+        Empat tahap, sesuai alur pedoman.
+      </h2>
+      <div className="mt-8 grid gap-3 md:grid-cols-2">
+        {LANGKAH.map((l) => (
+          <article key={l.no} className="panel-dark p-5 sm:p-6">
+            <p className="font-mono text-[12px] text-senja-pink">{l.no}</p>
+            <h3 className="mt-2 font-tight text-lg font-bold text-white">{l.judul}</h3>
+            <p className="mt-2 text-[13.5px] leading-relaxed text-lav-300">{l.isi}</p>
+          </article>
         ))}
       </div>
     </section>
   );
 }
 
-/* --------------------------------------------------------------- Struktur */
+const FITUR = [
+  {
+    judul: "Struktur yang tidak menyimpang dari pedoman",
+    isi: "Template pedoman terpasang di web, bukan Anda ketik ulang: fashl Bab I, ikatan satu bab satu isykal, dan penomoran footnote bersambung mengikuti Pedoman Mangkoso. Tab Struktur memeriksa kesesuaian daftar isi proyek terhadap template itu.",
+  },
+  {
+    judul: "Rujukan dari kalimat kunci, bukan karangan",
+    isi: "Pencarian berjalan dari set kalimat kunci yang Anda kurasi per bab. Jurnal wajib bisa diverifikasi lewat DOI; kitab dicari di korpus turats. Yang tidak ditemukan tidak diganti dengan karangan: panel pencarian melaporkan apa adanya.",
+  },
+  {
+    judul: "Footnote terpasang di kalimat yang tepat",
+    isi: "Footnote dipasang per kalimat dari rujukan tersimpan atau kotak temuan, dengan data kitab lengkap. Tab Periksa menjaga tidak ada sitasi yang rujukannya hilang, dan tab Ekspor menghasilkan DOCX kanan-ke-kiri siap dibawa ke pembimbing.",
+  },
+];
 
-export function StrukturSection() {
-  const kartu = [
-    { jenis: "skripsi" as const, kata: "≈ 8.000–15.000" },
-    { jenis: "tesis" as const, kata: "≈ 18.000–30.000" },
-    { jenis: "disertasi" as const, kata: "≈ 40.000–70.000" },
-    { jenis: "jurnal" as const, kata: "4.000–8.000" },
-  ];
-
+export function Fitur() {
   return (
-    <section id="struktur" className="border-y border-ink-900/10 bg-ink-950 text-parchment-100">
-      <div className="wrap py-16 sm:py-20">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div className="max-w-xl">
-            <h2 className="text-3xl font-extrabold tracking-tight sm:text-[2.4rem]">
-              Satu kerangka, empat jenjang.
-            </h2>
-            <p className="mt-4 text-sm leading-relaxed text-parchment-200/70">
-              Semua struktur mengikuti urutan bab yang lazim di perguruan tinggi
-              keislaman. Bedanya pada kedalaman, cakupan teori, dan bobot pembahasan,
-              bukan pada nama babnya.
-            </p>
-          </div>
-          <Link
-            href="/panduan#struktur"
-            className="inline-flex items-center gap-1.5 rounded-xl border border-parchment-200/25 px-4 py-2.5 text-xs font-semibold text-parchment-100 hover:border-gold-300/60 hover:text-gold-200"
-          >
-            Bandingkan detailnya (perlu masuk)
-            <IconArrowUpRight className="h-3.5 w-3.5" />
-          </Link>
-        </div>
-
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {kartu.map(({ jenis, kata }) => {
-            const st = STRUKTUR[jenis];
-            return (
-              <div
-                key={jenis}
-                className="rounded-2xl border border-parchment-200/15 bg-white/[0.04] p-5"
-              >
-                <div className="flex items-baseline justify-between">
-                  <h3 className="text-sm font-bold text-parchment-100">{st.labelId}</h3>
-                  <span className="font-arabic text-xs text-gold-300" dir="rtl">
-                    {st.labelAr}
-                  </span>
-                </div>
-                <p className="mt-1 text-xs uppercase tracking-wider text-parchment-200/70">
-                  {KARYA_LABEL[jenis].jenjang} · {kata} kata
-                </p>
-                <div className="my-4 h-px bg-parchment-200/10" />
-                <ul className="space-y-2">
-                  {st.chapters.slice(0, 5).map((c) => (
-                    <li key={c.id} className="flex items-start gap-2">
-                      <span className="mt-1 h-1 w-1 shrink-0 rounded-full bg-gold-400" />
-                      <span className="font-arabic text-[12px] leading-relaxed text-parchment-200/80" dir="rtl">
-                        {c.labelAr}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-                <p className="mt-4 text-[11px] text-parchment-200/70">{st.rentang}</p>
-              </div>
-            );
-          })}
-        </div>
+    <section id="fitur" className="wrap scroll-mt-28 pb-16 lg:pb-24">
+      <p className="eyebrow-dark">Fitur inti</p>
+      <h2 className="mt-3 max-w-2xl font-tight text-3xl font-bold tracking-tight text-white sm:text-4xl">
+        Tiga hal yang dijaga Kitabah.
+      </h2>
+      <div className="mt-8 grid gap-3 lg:grid-cols-3">
+        {FITUR.map((f) => (
+          <article key={f.judul} className="panel-dark p-5 sm:p-6">
+            <h3 className="font-tight text-lg font-bold leading-snug text-white">{f.judul}</h3>
+            <p className="mt-2 text-[13.5px] leading-relaxed text-lav-300">{f.isi}</p>
+          </article>
+        ))}
       </div>
     </section>
   );
 }
 
-/* ------------------------------------------------------------ Frasa demo */
-
-const CONTOH_FRASA = ["khalfiya-02", "masalah-01", "munazara-02", "khulasah-01"];
-
-const CONTOH_ISIAN_FRASA: Record<string, string> = {
-  topik: "تعليم اللغة العربية",
-  fenomena: "ضعف مهارة الكلام لدى الطلاب",
-  lokasi: "المعاهد الإسلامية",
-  bidang: "تعليم اللغة",
-  metode: "المنهج الوصفي التحليلي",
-  populasi: "طلاب المعاهد الإسلامية",
-  teori: "نظرية التعلم الاجتماعي",
-  data: "نتائج الملاحظة والمقابلات",
-  hasil: "وجود أثر واضح",
-};
-
-function isiContohFrasa(teks: string): string {
-  return teks.replace(/\{\{(topik|fenomena|lokasi|bidang|metode|populasi|teori|data|hasil)\}\}/g, (_m, kunci: string) => CONTOH_ISIAN_FRASA[kunci] ?? _m);
-}
-
-export function FrasaPreview() {
-  const contoh = CONTOH_FRASA.map((id) => FRASA.find((f) => f.id === id)).filter(Boolean);
+export function Harga() {
   return (
-    <section className="wrap py-16 sm:py-20">
-      <div className="grid grid-cols-1 gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
-        <div>
-          <h2 className="text-3xl font-extrabold tracking-tight text-ink-900 sm:text-[2.4rem]">
-            Kalimat yang memang dipakai di naskah Arab.
-          </h2>
-          <p className="mt-4 text-[15px] leading-relaxed text-ink-700">
-            {FRASA.length} pola kalimat akademik, dipetakan ke bagian naskah: pembuka
-            latar belakang, rumusan masalah, celah penelitian, analisis data, sampai
-            kesimpulan. Setiap pola dilengkapi terjemahan Indonesia agar Anda tahu
-            persis apa yang Anda pakai. Rinciannya bisa dihitung: {FRASA.length} pola
-            tersebar merata di {new Set(FRASA.map((f) => f.section)).size} bagian
-            naskah, {FRASA.length / new Set(FRASA.map((f) => f.section)).size} pola
-            per bagian.
-          </p>
-          <div className="mt-6 flex flex-wrap gap-2">
-            {["pembuka", "kesenjangan", "metodologi", "statistik", "kutipan", "etika"].map((t) => (
-              <span key={t} className="chip">
-                #{t}
-              </span>
-            ))}
-          </div>
-          <Link href="/alat#frasa" className="btn-primary mt-8">
-            Masuk untuk menelusuri semua frasa
-            <IconArrowRight className="h-4 w-4" />
+    <section id="harga" className="wrap scroll-mt-28 pb-16 lg:pb-24">
+      <p className="eyebrow-dark">Harga</p>
+      <h2 className="mt-3 max-w-2xl font-tight text-3xl font-bold tracking-tight text-white sm:text-4xl">
+        Tiga lapis, satu halaman akun.
+      </h2>
+      <div className="mt-8 grid gap-3 lg:grid-cols-3">
+        <article className="panel-dark flex flex-col p-6">
+          <h3 className="font-tight text-lg font-bold text-white">Gratis</h3>
+          <p className="mt-1 text-[13px] text-lav-400">Kunci akses diminta lewat email</p>
+          <ul className="mt-4 flex-1 space-y-2 text-[13.5px] leading-relaxed text-lav-200">
+            <li>1 proyek</li>
+            <li>Pencarian rujukan tanpa batas</li>
+            <li>Maksimal 3 footnote dalam satu paragraf</li>
+            <li>Seluruh tab ruang kerja</li>
+          </ul>
+          <Link href="/masuk" className="btn-dark-ghost mt-6">
+            Masuk
           </Link>
-        </div>
+        </article>
 
-        <div className="space-y-3">
-          {contoh.map((f, i) => (
-            <figure key={f!.id} className="card p-5">
-              <blockquote dir="rtl" className="font-naskh text-[16px] leading-loose text-ink-900">
-                {isiContohFrasa(f!.ar)}
-              </blockquote>
-              <figcaption className="mt-3 border-t border-dashed border-ink-900/10 pt-3 text-[12px] leading-relaxed text-ink-600">
-                <span className="font-semibold uppercase tracking-wider text-gold-700">
-                  {f!.section}
-                </span>
-                : {f!.arti}
-                {i === 0 && (
-                  <span className="mt-1 block text-[11px] text-ink-500">
-                    Pola kalimat di atas ditampilkan dengan contoh isian, bukan templat mentah.
-                  </span>
-                )}
-              </figcaption>
-            </figure>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* --------------------------------------------------------- Jurnal preview */
-
-export function JurnalPreview() {
-  const tampil = [
-    JURNAL.find((j) => j.id === "al-jamiah") ?? JURNAL[0],
-    JURNAL.find((j) => j.id === "studia-islamika") ?? JURNAL[1],
-    JURNAL.find((j) => j.id.includes("arabiyat")) ?? JURNAL[2],
-    JURNAL.find((j) => j.id.includes("ijaz")) ?? JURNAL[3],
-  ];
-
-  return (
-    <section className="wrap pb-16 sm:pb-20">
-      <div className="panel overflow-hidden">
-        <div className="grid grid-cols-1 gap-8 p-6 sm:p-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-center">
-          <div className="min-w-0">
-            <h2 className="text-2xl font-extrabold tracking-tight text-ink-900 sm:text-3xl">
-              Sebelum mengirim naskah, cek dulu tujuannya.
-            </h2>
-            <p className="mt-3 text-sm leading-relaxed text-ink-700">
-              {JURNAL.length} jurnal yang menerima atau lazim memuat naskah berbahasa
-              Arab. Pemadu mencocokkan kalimat kunci naskah Anda dengan cakupan jurnal,
-              lalu Anda memutuskan sendiri setelah membaca laman resminya.
+        <article className="rounded-3xl bg-senja p-[1.5px]">
+          <div className="flex h-full flex-col rounded-[calc(1.5rem-1.5px)] bg-navy-900 p-6">
+            <h3 className="font-tight text-lg font-bold text-white">Premium</h3>
+            <p className="mt-1 font-tight text-2xl font-bold text-white">
+              Rp10.000<span className="text-sm font-semibold text-lav-300"> / bulan</span>
             </p>
-            <Link href="/jurnal" className="btn-ghost mt-6">
-              Masuk untuk membuka direktori
-              <IconArrowRight className="h-4 w-4" />
+            <p className="text-[12px] text-lav-400">Harga promo pembuka</p>
+            <ul className="mt-4 flex-1 space-y-2 text-[13.5px] leading-relaxed text-lav-200">
+              <li>Proyek tanpa batas jumlah</li>
+              <li>Footnote tanpa batas dalam satu paragraf</li>
+              <li>Generate footnote otomatis</li>
+              <li>Chat agen AI di dalam web</li>
+            </ul>
+            <Link href="/akun" className="btn-senja mt-6">
+              Buka Akun & Premium
             </Link>
           </div>
+        </article>
 
-          <div className="grid grid-cols-1 min-w-0 gap-2.5">
-            {tampil.filter(Boolean).map((j) => (
-              <div
-                key={j!.id}
-                className="flex items-center justify-between gap-4 rounded-xl border border-ink-900/10 bg-white/80 px-4 py-3"
-              >
-                <div className="min-w-0">
-                  <p className="truncate text-[13px] font-semibold text-ink-900">{j!.namaLatin}</p>
-                  <p className="mt-0.5 truncate text-[11px] text-ink-500">{j!.penerbit}</p>
-                </div>
-                <span className="shrink-0 rounded-full bg-ink-900/5 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide text-ink-600">
-                  {j!.indeks[0] ?? "-"}
-                </span>
-              </div>
-            ))}
-          </div>
-        </div>
-        <p className="border-t border-ink-900/10 bg-white/50 px-6 py-3 text-[11px] leading-relaxed text-ink-500">
-          Pratinjau ini menampilkan {tampil.filter(Boolean).length} dari {JURNAL.length}{" "}
-          jurnal dalam direktori; daftar lengkapnya ada di dalam sesudah masuk. Data
-          direktori bersifat indikatif dan berubah dari waktu ke waktu. Selalu
-          verifikasi cakupan, biaya, dan indeks pada laman resmi jurnal sebelum mengirim
-          naskah.
-        </p>
+        <article className="panel-dark flex flex-col p-6">
+          <h3 className="font-tight text-lg font-bold text-white">Mahasiswa</h3>
+          <p className="mt-1 text-[13px] text-lav-400">Akun terdaftar lewat admin</p>
+          <ul className="mt-4 flex-1 space-y-2 text-[13.5px] leading-relaxed text-lav-200">
+            <li>Fitur Premium terbuka untuk akun mahasiswa terdaftar</li>
+            <li>Pemakaian AI memakai kunci API Anda sendiri (BYOK)</li>
+            <li>Kunci Gemini dan Groq gratis dari penyedia masing-masing</li>
+            <li>Kunci tersimpan terenkripsi, tidak tampil ke siapa pun</li>
+          </ul>
+          <Link href="/kunci" className="btn-dark-ghost mt-6">
+            <IconLock className="h-3.5 w-3.5" aria-label="Perlu masuk" />
+            Isi kunci API
+          </Link>
+        </article>
       </div>
     </section>
   );
 }
-
-/* ------------------------------------------------------------- Integritas */
-
-const TIDAK = [
-  "Tidak menuliskan naskah Anda dari nol, lalu Anda tinggal menyalinnya.",
-  "Tidak menggantikan bimbingan dosen pembimbing atau keputusan penguji.",
-  "Tidak mengarang sumber, DOI, atau kutipan yang tidak pernah Anda baca.",
-  "Tidak mengirim naskah atas nama Anda ke jurnal mana pun.",
-];
-
-const YA = [
-  "Menyediakan kerangka, panduan, dan pola kalimat untuk Anda kembangkan.",
-  "Menandai bagian yang masih butuh data lapangan Anda sendiri.",
-  "Membantu merapikan ortografi, istilah, dan sitasi yang sudah Anda masukkan.",
-  "Menyimpan draf naskah di peramban Anda sendiri.",
-];
-
-export function Integritas() {
-  return (
-    <section className="border-y border-ink-900/10 bg-parchment-100/70">
-      <div className="wrap grid gap-10 py-16 sm:py-20 lg:grid-cols-[0.9fr_1.1fr]">
-        <div>
-          <h2 className="text-3xl font-extrabold tracking-tight text-ink-900 sm:text-[2.4rem]">
-            Alat bantu, bukan jasa pembuatan karya.
-          </h2>
-          <p className="mt-4 text-[15px] leading-relaxed text-ink-700">
-            Naskah yang baik lahir dari data dan penalaran Anda. Kitabah mengambil beban
-            teknis penulisan, bukan beban berpikirnya.
-          </p>
-          <div className="mt-6 flex items-start gap-3 rounded-2xl border border-gold-500/30 bg-gold-100/50 p-4">
-            <IconScale className="mt-0.5 h-5 w-5 shrink-0 text-gold-600" />
-            <p className="text-[13px] leading-relaxed text-ink-800">
-              Mahasiswa dan pembimbing sama-sama bisa memeriksa: setiap bagian naskah
-              berasal dari kerangka yang sama, dan sitasi harus bisa dilacak ke sumber
-              aslinya. Kalau tidak bisa dilacak, jangan dipakai.
-            </p>
-          </div>
-        </div>
-
-        <div className="grid gap-4 sm:grid-cols-2">
-          <div className="card p-6">
-            <h3 className="text-sm font-bold uppercase tracking-wider text-ink-600">
-              Yang dilakukan
-            </h3>
-            <ul className="mt-4 space-y-3">
-              {YA.map((t) => (
-                <li key={t} className="flex items-start gap-2 text-[13px] leading-relaxed text-ink-800">
-                  <IconCheck className="mt-0.5 h-4 w-4 shrink-0 text-gold-600" />
-                  {t}
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="rounded-2xl border border-ink-900/10 bg-white/60 p-6">
-            <h3 className="text-sm font-bold uppercase tracking-wider text-ink-600">
-              Yang tidak dilakukan
-            </h3>
-            <ul className="mt-4 space-y-3">
-              {TIDAK.map((t) => (
-                <li key={t} className="flex items-start gap-2 text-[13px] leading-relaxed text-ink-700">
-                  <span className="mt-2 h-1 w-3 shrink-0 rounded bg-ink-400" />
-                  {t}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* --------------------------------------------------------------- CTA band */
 
 export function CtaBand() {
   return (
-    <section className="wrap py-16 sm:py-20">
-      <div className="relative overflow-hidden rounded-3xl bg-ink-900 px-6 py-12 text-center sm:px-12 sm:py-16">
-        <div className="pointer-events-none absolute inset-0 pattern-geo opacity-[0.12]" />
-        <p className="relative font-arabic text-2xl text-gold-300 sm:text-3xl" dir="rtl">
-          ابدأ بحثك بخطوة واحدة
-        </p>
-        <h2 className="relative mx-auto mt-4 max-w-2xl text-2xl font-extrabold leading-snug tracking-tight text-parchment-50 sm:text-4xl">
-          Mulai dari satu bagian hari ini, bukan dari halaman kosong.
-        </h2>
-        <p className="relative mx-auto mt-4 max-w-xl text-sm leading-relaxed text-parchment-200/75">
-          Buat proyek, pilih jenjang dan metode, lalu susun draf bagian pertama dalam
-          beberapa menit. Ruang kerja dibuka dengan kunci akses; kunci gratis bisa
-          diminta lewat WhatsApp dari halaman masuk.
-        </p>
-        <div className="relative mt-8 flex flex-wrap justify-center gap-3">
-          <Link href="/masuk?lanjut=/proyek" className="btn-gold">
-            Masuk
-            <IconArrowRight className="h-4 w-4" />
-          </Link>
+    <section className="wrap pb-20">
+      <div className="rounded-[2rem] bg-senja p-[1.5px]">
+        <div className="rounded-[calc(2rem-1.5px)] bg-navy-900/40 px-6 py-12 text-center sm:px-10">
+          <h2 className="mx-auto max-w-2xl font-tight text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            Judul Anda sudah menunggu disusun.
+          </h2>
+          <p className="mx-auto mt-3 max-w-xl text-[14px] leading-relaxed text-white/85">
+            Buat proyek pertama, dan daftar isi risalah Anda tersusun mengikuti pedoman sejak
+            menit pertama.
+          </p>
           <Link
-            href="/panduan"
-            className="btn border border-parchment-200/25 text-parchment-100 hover:border-gold-300/60"
+            href="/mulai"
+            className="mt-7 inline-flex items-center justify-center gap-2 rounded-full bg-white px-7 py-3 text-sm font-bold text-navy-950 transition hover:-translate-y-0.5"
           >
-            Lihat panduan
+            <IconLock className="h-4 w-4" aria-label="Perlu masuk" />
+            Mulai proyek baru
+            <IconArrowRight className="h-4 w-4" />
           </Link>
         </div>
       </div>

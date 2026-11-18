@@ -9,8 +9,10 @@ export const metadata: Metadata = {
 
 export default function AkunPage() {
   return (
-    <div className="wrap py-10 sm:py-14">
-      <AkunPanel />
+    <div className="dark-page -mb-24">
+      <div className="wrap py-10 sm:py-14">
+        <AkunPanel />
+      </div>
     </div>
   );
 }

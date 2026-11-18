@@ -33,7 +33,9 @@ export default function JurnalPage() {
   );
 
   return (
-    <div className="wrap py-10 sm:py-14">
+    <div className="dark-page -mb-24">
+    <div className="wrap py-8 sm:py-10">
+    <div className="rounded-[2rem] bg-parchment-50 px-5 py-8 text-ink-900 shadow-lift sm:px-9 sm:py-10">
       <header className="max-w-2xl">
         <span className="eyebrow">Direktori</span>
         <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-ink-900 sm:text-[2.6rem]">
@@ -214,6 +216,8 @@ export default function JurnalPage() {
           jangan pernah membayar ke rekening yang tidak tercantum di laman resmi penerbit.
         </Note>
       </div>
+    </div>
+    </div>
     </div>
   );
 }

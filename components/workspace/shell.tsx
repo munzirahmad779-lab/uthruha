@@ -116,19 +116,21 @@ export function Workspace({ id }: { id: string }) {
 
   if (hilang) {
     return (
-      <div className="wrap py-20 text-center">
-        <h1 className="text-2xl font-extrabold text-ink-900">Proyek tidak ditemukan</h1>
-        <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-ink-600">
-          Proyek tersimpan di peramban perangkat ini. Bila Anda membuka tautan dari perangkat
-          atau peramban lain, datanya tidak ikut pindah.
-        </p>
-        <div className="mt-6 flex justify-center gap-3">
-          <Link href="/proyek" className="btn-primary">
-            Daftar proyek
-          </Link>
-          <Link href="/mulai" className="btn-ghost">
-            Buat baru
-          </Link>
+      <div className="dark-page -mb-24">
+        <div className="wrap py-20 text-center">
+          <h1 className="font-tight text-2xl font-bold text-white">Proyek tidak ditemukan</h1>
+          <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-lav-300">
+            Proyek tersimpan di peramban perangkat ini. Bila Anda membuka tautan dari perangkat
+            atau peramban lain, datanya tidak ikut pindah.
+          </p>
+          <div className="mt-6 flex justify-center gap-3">
+            <Link href="/proyek" className="btn-senja">
+              Daftar proyek
+            </Link>
+            <Link href="/mulai" className="btn-dark-ghost">
+              Buat baru
+            </Link>
+          </div>
         </div>
       </div>
     );
@@ -136,9 +138,11 @@ export function Workspace({ id }: { id: string }) {
 
   if (!proyek || !stat) {
     return (
-      <div className="wrap py-14">
-        <div className="h-8 w-56 animate-pulse rounded-lg bg-ink-900/10" />
-        <div className="mt-6 h-40 animate-pulse rounded-2xl border border-ink-900/10 bg-white/50" />
+      <div className="dark-page -mb-24">
+        <div className="wrap py-14">
+          <div className="h-8 w-56 animate-pulse rounded-lg bg-white/10" />
+          <div className="mt-6 h-40 animate-pulse rounded-2xl border border-white/10 bg-white/5" />
+        </div>
       </div>
     );
   }
@@ -152,16 +156,17 @@ export function Workspace({ id }: { id: string }) {
   }
 
   return (
+    <div className="dark-page -mb-24">
     <div className="wrap py-6 sm:py-10">
-      <nav className="flex items-center gap-2 text-[11px] text-ink-500" aria-label="Breadcrumb">
-        <Link href="/proyek" className="hover:text-ink-900">
+      <nav className="flex items-center gap-2 text-[11px] text-lav-400" aria-label="Breadcrumb">
+        <Link href="/proyek" className="hover:text-white">
           Proyek
         </Link>
         <span>/</span>
-        <span className="truncate text-ink-700">{proyek.judulAr || proyek.topikAr || "Tanpa judul"}</span>
+        <span className="truncate text-lav-200">{proyek.judulAr || proyek.topikAr || "Tanpa judul"}</span>
       </nav>
 
-      <header className="mt-4 rounded-2xl border border-ink-900/10 bg-white/70 p-5 shadow-card">
+      <header className="panel-dark mt-4 p-5">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-1.5">
@@ -172,7 +177,7 @@ export function Workspace({ id }: { id: string }) {
               <span className="chip">{bidang?.labelId ?? proyek.bidangId}</span>
               <span
                 className={`inline-flex items-center gap-1 text-[10px] font-semibold ${
-                  tersimpan ? "text-emerald-700" : "text-ink-400"
+                  tersimpan ? "text-emerald-400" : "text-lav-400"
                 }`}
               >
                 <IconCheck className="h-3 w-3" />
@@ -184,18 +189,18 @@ export function Workspace({ id }: { id: string }) {
               onChange={(e) => ubah({ judulAr: e.target.value })}
               dir="rtl"
               placeholder="عنوان البحث"
-              className="mt-2.5 w-full rounded-lg bg-transparent font-naskh text-xl leading-relaxed text-ink-900 outline-none placeholder:text-ink-300 focus:bg-white/60 focus:px-2 sm:text-2xl"
+              className="mt-2.5 w-full rounded-lg bg-transparent font-naskh text-xl leading-relaxed text-white outline-none placeholder:text-lav-400 focus:bg-white/10 focus:px-2 sm:text-2xl"
             />
           </div>
           <div className="w-full sm:w-56">
-            <div className="flex items-center justify-between text-[11px] font-semibold text-ink-600">
+            <div className="flex items-center justify-between text-[11px] font-semibold text-lav-300">
               <span>Progres bagian</span>
               <span>{stat.progres}%</span>
             </div>
-            <div className="mt-1.5">
+            <div className="mt-1.5 [&>span]:bg-white/15">
               <Progress nilai={stat.progres} tebal />
             </div>
-            <p className="mt-1.5 text-[11px] font-medium text-ink-600">
+            <p className="mt-1.5 text-[11px] font-medium text-lav-300">
               Progres kata: {stat.kata.toLocaleString("id-ID")} dari target ±
               {stat.target.toLocaleString("id-ID")} kata (
               {stat.target > 0
@@ -203,12 +208,12 @@ export function Workspace({ id }: { id: string }) {
                 : 0}
               %)
             </p>
-            <p className="mt-0.5 text-[10px] leading-relaxed text-ink-500">
+            <p className="mt-0.5 text-[10px] leading-relaxed text-lav-400">
               Persen bagian menghitung bab yang sudah terisi; persen kata
               mengukur kedekatan ke naskah jadi. Keduanya memang bisa berbeda
               jauh.
             </p>
-            <Link href="/mulai" className="btn-quiet mt-2 !px-0 text-[11px]">
+            <Link href="/mulai" className="mt-2 inline-flex items-center gap-1.5 text-[11px] font-semibold text-lav-300 transition hover:text-white">
               Ubah konteks proyek <IconArrowRight className="h-3 w-3" />
             </Link>
           </div>
@@ -216,16 +221,16 @@ export function Workspace({ id }: { id: string }) {
 
         {/* Akun Kitabah — login Google IDENTITAS SAJA (Fase 3, keputusan A):
             masuk tidak meminta akses Drive sama sekali. */}
-        <div className="mt-4 flex flex-wrap items-start justify-between gap-3 border-t border-ink-900/10 pt-4">
+        <div className="mt-4 flex flex-wrap items-start justify-between gap-3 border-t border-white/10 pt-4">
           <div>
-            <p className="text-[11px] font-bold uppercase tracking-wide text-ink-500">Akun Kitabah</p>
+            <p className="text-[11px] font-bold uppercase tracking-wide text-lav-400">Akun Kitabah</p>
             <div className="mt-1.5">
               <LoginGoogle />
             </div>
           </div>
           <div className="flex flex-col items-start gap-1.5">
-            <p className="text-[11px] font-bold uppercase tracking-wide text-ink-500">Lapis</p>
-            <Link href="/akun" className="text-[11px] font-semibold text-gold-700 underline underline-offset-2">
+            <p className="text-[11px] font-bold uppercase tracking-wide text-lav-400">Lapis</p>
+            <Link href="/akun" className="text-[11px] font-semibold text-white underline decoration-white/40 underline-offset-2 hover:decoration-white">
               Akun & Premium
             </Link>
           </div>
@@ -242,8 +247,8 @@ export function Workspace({ id }: { id: string }) {
         </div>
       )}
 
-      <div className="mt-5 overflow-hidden rounded-2xl border border-ink-900/10 bg-parchment-100/40">
-        <div className="border-b border-ink-900/10 bg-white/60 px-3 py-2.5">
+      <div className="mt-5 overflow-hidden rounded-3xl border border-white/10 bg-parchment-50 text-ink-900">
+        <div className="border-b border-ink-900/10 bg-white/70 px-3 py-2.5">
           <Tabs items={TAB} aktif={tab} onChange={setTab} />
         </div>
 
@@ -271,11 +276,12 @@ export function Workspace({ id }: { id: string }) {
         </div>
       </div>
 
-      <p className="mt-4 flex items-center gap-1.5 text-[11px] text-ink-500">
-        <IconSparkle className="h-3.5 w-3.5 text-gold-600" />
+      <p className="mt-4 flex items-center gap-1.5 text-[11px] text-lav-400">
+        <IconSparkle className="h-3.5 w-3.5 text-gold-500" />
         Draf disusun dari konteks proyek dan bank frasa. Isi data, temuan, dan rujukan Anda
         sendiri sebelum dibawa ke bimbingan.
       </p>
+    </div>
     </div>
   );
 }

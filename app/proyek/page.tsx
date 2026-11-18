@@ -185,20 +185,21 @@ export default function DaftarProyekPage() {
   }
 
   return (
+    <div className="dark-page -mb-24">
     <div className="wrap py-10 sm:py-14">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <span className="eyebrow">Ruang kerja</span>
-          <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-ink-900">
+          <span className="eyebrow-dark">Ruang kerja</span>
+          <h1 className="mt-2 font-tight text-3xl font-bold tracking-tight text-white">
             Proyek Anda
           </h1>
-          <p className="mt-2 max-w-lg text-sm leading-relaxed text-ink-600">
+          <p className="mt-2 max-w-lg text-sm leading-relaxed text-lav-300">
             Proyek tersimpan di peramban ini saja — ganti peramban atau menghapus data
             peramban akan menghilangkan proyek. Unduh cadangan dari tab Ekspor di dalam
             proyek agar tetap aman.
           </p>
         </div>
-        <Link href="/mulai" className="btn-primary">
+        <Link href="/mulai" className="btn-senja">
           <IconPlus className="h-4 w-4" />
           Proyek baru
         </Link>
@@ -330,6 +331,7 @@ export default function DaftarProyekPage() {
           </div>
         </div>
       )}
+    </div>
     </div>
   );
 }

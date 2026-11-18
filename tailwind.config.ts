@@ -42,12 +42,38 @@ const config: Config = {
           300: "#e5d3a4",
           400: "#d6bc7c",
         },
+        // Palet desain rombakan (18 Nov 2026, dari spesifikasi desain
+        // terpilih AI Bridge + Hero Bingkai Ponsel): kanvas navy sangat
+        // gelap, panel navy, teks terang, abu lavender, gradasi senja
+        // biru ke ungu ke merah muda, dan hijau aksen pola hero ponsel.
+        navy: {
+          800: "#151b3d",
+          900: "#0f142d",
+          950: "#0a0e23",
+        },
+        lav: {
+          200: "#e3e6f5",
+          300: "#c6cbe8",
+          400: "#9da1b8",
+        },
+        senja: {
+          blue: "#5b7cff",
+          violet: "#8b5cf6",
+          pink: "#ec4899",
+        },
+        segar: {
+          400: "#4ade80",
+          500: "#22c55e",
+          600: "#16a34a",
+        },
       },
       fontFamily: {
         sans: ["var(--font-latin)", "ui-sans-serif", "system-ui", "sans-serif"],
         arabic: ["var(--font-arabic)", "Traditional Arabic", "serif"],
         naskh: ["var(--font-naskh)", "Amiri", "Traditional Arabic", "serif"],
         display: ["var(--font-display)", "Georgia", "serif"],
+        tight: ["\"Inter Tight\"", "\"Inter\"", "ui-sans-serif", "system-ui", "sans-serif"],
+        mono: ["\"JetBrains Mono\"", "ui-monospace", "SFMono-Regular", "monospace"],
       },
       boxShadow: {
         card: "0 1px 0 rgba(74,58,34,0.05), 0 10px 30px -18px rgba(74,58,34,0.35)",
@@ -56,6 +82,11 @@ const config: Config = {
       backgroundImage: {
         "grain":
           "radial-gradient(circle at 1px 1px, rgba(74,58,34,0.09) 1px, transparent 0)",
+        // Gradasi senja desain terpilih: biru ke ungu ke merah muda.
+        "senja": "linear-gradient(100deg, #5b7cff 0%, #8b5cf6 55%, #ec4899 100%)",
+        // Ladang titik di atas navy (FAQ dan panel gelap).
+        "dotdark":
+          "radial-gradient(circle at 1px 1px, rgba(170,180,230,0.16) 1px, transparent 0)",
       },
       keyframes: {
         rise: {

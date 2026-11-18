@@ -4,7 +4,7 @@
 
 @layer base {
   :root {
-    --font-latin: "Plus Jakarta Sans", "Segoe UI", ui-sans-serif, system-ui;
+    --font-latin: "Inter", "Segoe UI", ui-sans-serif, system-ui;
     --font-arabic: "Noto Kufi Arabic", "Segoe UI", ui-sans-serif, system-ui;
     --font-naskh: "Noto Naskh Arabic", "Traditional Arabic", "Amiri", serif;
     --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
@@ -120,6 +120,73 @@
       transparent 1px 100%
     );
     background-size: 100% 28px;
+  }
+
+  /* ── Sistem gelap desain terpilih (rombakan 18 Nov 2026) ──────────
+     AI Bridge (kerangka) + Hero Bingkai Ponsel (pola hero beranda).
+     Dipakai beranda, bingkai situs, daftar proyek, dan bingkai ruang
+     kerja; kanvas kerja di dalamnya tetap terang agar teks naskah
+     Arab terbaca seperti di kertas. */
+  .dark-page {
+    @apply bg-navy-950 text-[#f5f5f7];
+  }
+
+  .panel-dark {
+    @apply rounded-3xl border border-white/10 bg-navy-900;
+  }
+
+  .eyebrow-dark {
+    @apply inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.22em] text-lav-400;
+  }
+
+  .btn-senja {
+    @apply inline-flex select-none items-center justify-center gap-2 rounded-full bg-senja px-6 py-3 text-sm font-semibold text-white shadow-lift transition duration-200 hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-dark-ghost {
+    @apply inline-flex select-none items-center justify-center gap-2 rounded-full border border-white/15 px-5 py-2.5 text-sm font-semibold text-[#f5f5f7] transition duration-200 hover:border-white/35 hover:bg-white/5 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .grad-text {
+    @apply bg-senja bg-clip-text text-transparent;
+  }
+
+  /* Bingkai ponsel CSS pola Hero Bingkai Ponsel: bodi gelap, takik di
+     atas, cahaya hijau redup di belakangnya. Isi ponsel adalah contoh
+     tampilan ruang kerja, digambar dengan markup, bukan gambar. */
+  .phone-frame {
+    position: relative;
+    width: min(300px, 78vw);
+    aspect-ratio: 300 / 610;
+    border-radius: 44px;
+    background: #05070f;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow:
+      0 40px 80px -32px rgba(0, 0, 0, 0.8),
+      inset 0 0 0 6px #0b0e1d;
+    padding: 26px 16px 18px;
+  }
+
+  .phone-notch {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 96px;
+    height: 14px;
+    border-radius: 999px;
+    background: #05070f;
+  }
+
+  .phone-glow {
+    position: absolute;
+    inset: -12% -18%;
+    background: radial-gradient(
+      closest-side,
+      rgba(34, 197, 94, 0.22),
+      transparent 72%
+    );
+    pointer-events: none;
   }
 }
 
