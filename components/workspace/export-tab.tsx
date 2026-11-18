@@ -107,7 +107,7 @@ export function ExportTab({ p, onBuka }: { p: Project; onBuka?: (sectionId: stri
     const baris = barisVerifikasi
       .map(
         (b) =>
-          `| ${b.no} | ${b.s.penulis} — ${b.s.judul} | ${b.tautan || "-"} | ${b.status} | ${b.cara} |`,
+          `| ${b.no} | ${b.s.penulis} · ${b.s.judul} | ${b.tautan || "-"} | ${b.status} | ${b.cara} |`,
       )
       .join("\n");
     const isi = `# Tabel Verifikasi Rujukan\n\n| No | Sumber | DOI/Tautan | Status | Cara verifikasi |\n|---|---|---|---|---|\n${baris}\n`;
@@ -149,7 +149,7 @@ export function ExportTab({ p, onBuka }: { p: Project; onBuka?: (sectionId: stri
               <li key={b.kunci} className="text-[12px] leading-relaxed text-ink-700">
                 {b.label}: ±
                 {b.halamanMentah.toLocaleString("id-ID", { maximumFractionDigits: 1 })} dari{" "}
-                {b.targetHalaman} halaman ({b.labelSumber}) —{" "}
+                {b.targetHalaman} halaman ({b.labelSumber}) :{" "}
                 <span className={b.tercapai ? "font-semibold text-emerald-700" : "font-semibold text-amber-700"}>
                   {b.tercapai ? "tercapai" : "belum tercapai"}
                 </span>
@@ -190,7 +190,7 @@ export function ExportTab({ p, onBuka }: { p: Project; onBuka?: (sectionId: stri
                   <tr key={b.s.id} className="border-b border-ink-900/5 align-top">
                     <td className="py-1.5 pe-2 text-ink-500">{b.no}</td>
                     <td className="py-1.5 pe-2 text-ink-800">
-                      {b.s.penulis} — {b.s.judul}
+                      {b.s.penulis} · {b.s.judul}
                       {b.s.tahun ? ` (${b.s.tahun})` : ""}
                     </td>
                     <td className="py-1.5 pe-2">
@@ -253,7 +253,7 @@ export function ExportTab({ p, onBuka }: { p: Project; onBuka?: (sectionId: stri
       <Note jenis="aman">
         Berkas .docx memakai font Amiri/Traditional Arabic bila tersedia di komputer Anda. Bila
         tampilannya berbeda, atur font naskah ke <em>Traditional Arabic</em> ukuran 16 pt, spasi
-        1,5, dan perataan justify — lalu sesuaikan margin dengan pedoman kampus.
+        1,5, dan perataan justify, lalu sesuaikan margin dengan pedoman kampus.
       </Note>
 
       <div>

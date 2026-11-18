@@ -90,7 +90,7 @@ export function AlatTransliterasi() {
 
       <div className="mt-3">
         <Note jenis="warn">
-          Transliterasi nama tidak punya satu jawaban benar. Hasil di sini adalah titik mulai —
+          Transliterasi nama tidak punya satu jawaban benar. Hasil di sini adalah titik mulai;
           cocokkan dengan ejaan yang dipakai di dokumen resmi (KTP, ijazah) atau pedoman
           transliterasi kampus Anda.
         </Note>

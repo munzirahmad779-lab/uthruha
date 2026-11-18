@@ -32,10 +32,10 @@ export function AlatOrtografi() {
             baca, dan tanda baca Latin di dalam kalimat Arab.
           </p>
           <p className="mt-2 max-w-xl text-[11.5px] leading-relaxed text-ink-500">
-            Kinerja terukur (26 Okt 2026) pada korpus uji 26 kalimat berlabel — 16 kalimat berisi
+            Kinerja terukur (26 Okt 2026) pada korpus uji 26 kalimat berlabel: 16 kalimat berisi
             kesalahan dari keluarga aturan yang dicakup dan 10 kalimat bersih: seluruh kesalahan
             tertangkap, tanpa satu pun temuan keliru pada kalimat bersih. Cakupannya memang sengaja
-            sempit dan pasti (daftar kata + pola), bukan penebak umum — kesalahan di luar daftar
+            sempit dan pasti (daftar kata + pola), bukan penebak umum; kesalahan di luar daftar
             tidak akan tertangkap.
           </p>
         </div>
@@ -53,7 +53,7 @@ export function AlatOrtografi() {
               if (hasil === teks) {
                 setCatatanPerbaiki(
                   laporan.temuan.length > 0
-                    ? "Tidak ada perbaikan yang aman untuk diterapkan otomatis. Temuan yang tersisa bersifat saran (mis. ة/ه yang bergantung konteks) — perbaiki manual dari daftar temuan."
+                    ? "Tidak ada perbaikan yang aman untuk diterapkan otomatis. Temuan yang tersisa bersifat saran (mis. ة/ه yang bergantung konteks); perbaiki manual dari daftar temuan."
                     : "Teks sudah bersih menurut pola yang dicakup alat ini; tidak ada yang perlu diperbaiki.",
                 );
               } else {
@@ -136,7 +136,7 @@ export function AlatOrtografi() {
 
       <div className="mt-3">
         <Note>
-          Pemeriksaan ini berbasis pola dan kamus internal — bukan model bahasa. Ia tidak
+          Pemeriksaan ini berbasis pola dan kamus internal, bukan model bahasa. Ia tidak
           menggantikan pembacaan ulang untuk nahwu, sharaf, dan ketepatan makna.
         </Note>
       </div>

@@ -58,7 +58,7 @@ export function AuditTab({
       const hasil = perbaikiOtomatis(asal);
       if (hasil === asal) {
         setCatatanPerbaiki(
-          "Tidak ada perbaikan yang aman untuk diterapkan otomatis pada bagian ini. Temuan yang tersisa bersifat saran — perbaiki manual dari daftar temuan.",
+          "Tidak ada perbaikan yang aman untuk diterapkan otomatis pada bagian ini. Temuan yang tersisa bersifat saran; perbaiki manual dari daftar temuan.",
         );
         return;
       }
@@ -73,7 +73,7 @@ export function AuditTab({
       }
       if (!berubah) {
         setCatatanPerbaiki(
-          "Tidak ada perbaikan yang aman untuk diterapkan otomatis pada seluruh naskah. Temuan yang tersisa bersifat saran — perbaiki manual dari daftar temuan.",
+          "Tidak ada perbaikan yang aman untuk diterapkan otomatis pada seluruh naskah. Temuan yang tersisa bersifat saran; perbaiki manual dari daftar temuan.",
         );
         return;
       }
@@ -89,7 +89,7 @@ export function AuditTab({
           <h2 className="text-[15px] font-bold text-ink-900">Pemeriksa naskah</h2>
           <p className="mt-1 text-[12px] text-ink-600">
             Ortografi Arab, tanda baca, dan kelengkapan bagian. Pemeriksaan berjalan di
-            peramban Anda — teks tidak dikirim ke mana pun.
+            peramban Anda; teks tidak dikirim ke mana pun.
           </p>
         </div>
         <div className="flex flex-wrap gap-1.5">

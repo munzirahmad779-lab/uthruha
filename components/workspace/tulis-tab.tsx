@@ -610,7 +610,7 @@ export function TulisTab({
     setPesanDemo(
       `Contoh draf Bab I dimuat: ${idTarget.length} bagian terisi ${total.toLocaleString("id-ID")} kata, ` +
         `${sumberBaru.length} rujukan contoh ditambahkan dan footnote terpasang di bagian Latar Belakang, Penelitian Terdahulu, dan Metode. ` +
-        `Ini contoh bertopik Ta'lim al-Muta'allim — sunting dan ganti menjadi tulisan Anda sendiri.`,
+        `Ini contoh bertopik Ta'lim al-Muta'allim; sunting dan ganti menjadi tulisan Anda sendiri.`,
     );
   }
 
@@ -688,7 +688,7 @@ export function TulisTab({
                 disabled={p.sumber.length === 0}
                 title={
                   p.sumber.length === 0
-                    ? "Belum ada rujukan tersimpan di proyek ini — tambahkan dulu lewat tab Rujukan atau tombol Muat contoh draf Bab I"
+                    ? "Belum ada rujukan tersimpan di proyek ini; tambahkan dulu lewat tab Rujukan atau tombol Muat contoh draf Bab I"
                     : "Sisipkan footnote dari rujukan tersimpan ke posisi yang Anda pilih di draf"
                 }
                 className="btn-quiet disabled:opacity-40"
@@ -698,7 +698,7 @@ export function TulisTab({
               {menuFootnote && p.sumber.length > 0 && (
                 <div className="absolute right-0 z-30 mt-1 max-h-72 w-80 overflow-y-auto rounded-xl border border-ink-900/15 bg-white p-1.5 shadow-xl doc-scroll">
                   <p className="px-2 pb-1 pt-1.5 text-[10.5px] font-semibold uppercase tracking-wide text-ink-500">
-                    Pilih rujukan — dialog pasang footnote terbuka
+                    Pilih rujukan: dialog pasang footnote terbuka
                   </p>
                   {p.sumber.map((s) => (
                     <button
@@ -853,7 +853,7 @@ export function TulisTab({
         {aktif?.pemicu && aktif.pemicu.length > 0 && (
           <details className="mt-3 rounded-xl border border-ink-900/10 bg-white/60 px-3 py-2">
             <summary className="cursor-pointer text-[12px] font-semibold text-ink-800">
-              Pertanyaan pemicu ({aktif.pemicu.length}) — jawab dulu agar draf tidak generik
+              Pertanyaan pemicu ({aktif.pemicu.length}): jawab dulu agar draf tidak generik
             </summary>
             <div className="mt-3 space-y-3">
               {aktif.pemicu.map((q, i) => {
@@ -890,7 +890,7 @@ export function TulisTab({
           <div className="mt-3">
             <Note jenis="warn">
               Bagian ini butuh data lapangan Anda sendiri. Draf otomatis hanya menyiapkan
-              kerangka tabel dan alur analisis — angka dan temuan wajib Anda isi.
+              kerangka tabel dan alur analisis; angka dan temuan wajib Anda isi.
             </Note>
           </div>
         )}

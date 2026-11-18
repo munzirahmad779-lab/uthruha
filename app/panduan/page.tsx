@@ -31,13 +31,13 @@ const FORMAT = [
   { label: "Jenis huruf", nilai: "Traditional Arabic, Sakkal Majalla, atau Amiri (konsisten satu naskah)." },
   { label: "Ukuran", nilai: "16–18 pt untuk badan teks; catatan kaki 12 pt." },
   { label: "Spasi", nilai: "1,5 untuk badan teks; spasi tunggal untuk kutipan panjang dan tabel." },
-  { label: "Margin", nilai: "Umumnya 4 cm sisi jilid dan 3 cm sisi lain — periksa pedoman kampus." },
+  { label: "Margin", nilai: "Umumnya 4 cm sisi jilid dan 3 cm sisi lain; periksa pedoman kampus." },
   { label: "Perataan", nilai: "Justify (ضبط) dengan indentasi baris pertama; judul bab rata tengah." },
   { label: "Angka", nilai: "Banyak kampus meminta angka Arab-Indic ٠١٢٣٤٥٦٧٨٩; sebagian menerima angka Latin." },
   { label: "Penomoran", nilai: "BAB memakai أرقام رومانية atau huruf; daftar isi menyesuaikan." },
   { label: "Istilah asing", nilai: "Ditulis Latin dalam kurung, miring, dan tidak diterjemahkan berulang." },
   { label: "Transliterasi", nilai: "Pilih satu pedoman (mis. pedoman kampus atau Library of Congress) dan pakai sampai selesai." },
-  { label: "Tanda baca", nilai: "، ؛ ؟ « » — bukan , ; ? \" \" di dalam teks Arab." },
+  { label: "Tanda baca", nilai: "، ؛ ؟ « », bukan , ; ? \" \" di dalam teks Arab." },
 ];
 
 const SITASI_CONTOH = [
@@ -103,7 +103,7 @@ export default function PanduanPage() {
         <p className="mt-3 text-[15px] leading-relaxed text-ink-700">
           Rangkuman praktik yang lazim dipakai: struktur bab, format naskah, ortografi, istilah,
           sitasi, dan batas penggunaan alat bantu. Ini bukan pengganti pedoman resmi program studi
-          Anda — selalu periksa dokumen yang berlaku di kampus.
+          Anda; selalu periksa dokumen yang berlaku di kampus.
         </p>
       </header>
 
@@ -274,7 +274,7 @@ export default function PanduanPage() {
         <div className="mt-4 grid gap-4 lg:grid-cols-[1.2fr_1fr]">
           <ol className="space-y-2.5">
             {[
-              "Daftarkan istilah kunci dari judul dan rumusan masalah — biasanya 5–10 istilah.",
+              "Daftarkan istilah kunci dari judul dan rumusan masalah, biasanya 5–10 istilah.",
               "Pilih satu padanan Arab untuk setiap istilah, lalu tulis di daftar istilah karya Anda.",
               "Pada penyebutan pertama, tulis padanan Arab diikuti istilah aslinya dalam kurung.",
               "Setelah itu, pakai bentuk yang sama tanpa variasi sinonim.",

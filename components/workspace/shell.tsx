@@ -243,7 +243,7 @@ export function Workspace({ id }: { id: string }) {
       {galatSimpan && (
         <div role="alert" className="mt-3 rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-[12px] text-red-800">
           <b>Gagal menyimpan:</b> {galatSimpan} Perubahan terakhir Anda masih tampil di layar
-          tetapi belum tersimpan permanen — jangan tutup halaman ini sebelum mengekspor cadangan.
+          tetapi belum tersimpan permanen; jangan tutup halaman ini sebelum mengekspor cadangan.
         </div>
       )}
 

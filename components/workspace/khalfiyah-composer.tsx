@@ -180,7 +180,7 @@ export function KhalfiyahComposer({
                   </h2>
                   <p className="mt-1 text-sm text-ink-700">
                     Inilah isi yang masuk ke paragraf khalfiyah. Setiap butir diambil
-                    dari kalimat masalah pada abstrak artikel — bukan dikarang.
+                    dari kalimat masalah pada abstrak artikel, bukan dikarang.
                   </p>
                   <div className="mt-3 flex flex-wrap gap-2 text-xs">
                     <span className="rounded bg-gold-100 px-2 py-1 font-medium text-gold-600">

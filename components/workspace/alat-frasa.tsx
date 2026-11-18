@@ -51,7 +51,7 @@ export function AlatFrasa() {
           </p>
           <p className="mt-2 max-w-xl rounded-lg bg-amber-50 px-3 py-2 text-[11.5px] leading-relaxed text-amber-800">
             Ingat: pola ini kerangka awal, bukan kalimat jadi. Tulis ulang dengan data dan kata-katamu
-            sendiri — naskah yang seluruhnya disusun dari pola yang sama akan terdengar seragam dan
+            sendiri; naskah yang seluruhnya disusun dari pola yang sama akan terdengar seragam dan
             berisiko terdeteksi sebagai jiplakan pola oleh pemeriksa kesamaan (similarity).
           </p>
         </div>

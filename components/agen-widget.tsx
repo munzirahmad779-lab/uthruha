@@ -78,7 +78,7 @@ export function AgenWidget() {
           <div className="bg-ink-900 px-4 py-3">
             <p className="text-sm font-bold text-parchment-100">Agen Kitabah</p>
             <p className="text-[11px] text-parchment-100/70">
-              {tier === "premium" ? "Premium — jawaban AI instan" : "Fitur Premium"}
+              {tier === "premium" ? "Premium: jawaban AI instan" : "Fitur Premium"}
             </p>
           </div>
 
@@ -87,7 +87,7 @@ export function AgenWidget() {
               <div className="flex-1 space-y-3 overflow-y-auto p-4">
                 {pesan.length === 0 && (
                   <p className="text-sm text-ink-500">
-                    Halo! Tanya apa saja seputar penulisan Anda — khalfiyah, rumusan masalah,
+                    Halo! Tanya apa saja seputar penulisan Anda: khalfiyah, rumusan masalah,
                     rujukan, footnote. Saya menjawab langsung di sini.
                   </p>
                 )}

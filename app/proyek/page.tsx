@@ -194,7 +194,7 @@ export default function DaftarProyekPage() {
             Proyek Anda
           </h1>
           <p className="mt-2 max-w-lg text-sm leading-relaxed text-lav-300">
-            Proyek tersimpan di peramban ini saja — ganti peramban atau menghapus data
+            Proyek tersimpan di peramban ini saja; ganti peramban atau menghapus data
             peramban akan menghilangkan proyek. Unduh cadangan dari tab Ekspor di dalam
             proyek agar tetap aman.
           </p>

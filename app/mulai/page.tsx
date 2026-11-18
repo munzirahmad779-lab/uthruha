@@ -488,7 +488,7 @@ export default function MulaiPage() {
                           {LABEL_PEDOMAN_WIZARD[i] ?? t.namaPedoman}
                         </span>
                         <span className="mt-1 block text-[12px] leading-relaxed text-ink-700">
-                          {t.namaPedoman} — {t.bab.length} bab · {sub} sub-bab · {atr} aturan.
+                          {t.namaPedoman} · {t.bab.length} bab · {sub} sub-bab · {atr} aturan.
                           Struktur resmi kampus; daftar isi proyek disusun otomatis dari judul Anda mengikuti pedoman ini.
                         </span>
                       </span>
@@ -607,7 +607,7 @@ export default function MulaiPage() {
               <p className="mt-1 text-[13px] text-ink-600">
                 Satu pertanyaan per baris, dalam bahasa Arab, maksimal 3 pertanyaan (isykal):
                 isykal pertama dijawab Bab II, isykal kedua Bab III, isykal ketiga Bab IV.
-                Kosongkan bila masih ragu — aplikasi akan menyusun draf pertanyaan awal yang
+                Kosongkan bila masih ragu; aplikasi akan menyusun draf pertanyaan awal yang
                 bisa Anda sunting.
               </p>
               <textarea
@@ -657,7 +657,7 @@ export default function MulaiPage() {
               )}
               <p className="mt-3 text-[12px] leading-relaxed text-ink-600">
                 Begitu proyek dibuat, <strong className="text-ink-900">draf Bab I langsung
-                tersusun otomatis dari data ini</strong> — latar belakang dari judul dan fenomena
+                tersusun otomatis dari data ini</strong>: latar belakang dari judul dan fenomena
                 Anda, rumusan dan tujuan dari pertanyaan di atas. Anda tinggal menyunting dan
                 mengembangkannya, bukan mulai dari halaman kosong.
               </p>

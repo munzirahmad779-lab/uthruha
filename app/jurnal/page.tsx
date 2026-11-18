@@ -43,7 +43,7 @@ export default function JurnalPage() {
         </h1>
         <p className="mt-3 text-[15px] leading-relaxed text-ink-700">
           {JURNAL.length} judul: jurnal kajian Islam di Indonesia dan judul internasional yang
-          memuat karya berbahasa Arab. Data bersifat indikatif — setiap entri memuat catatan apa
+          memuat karya berbahasa Arab. Data bersifat indikatif; setiap entri memuat catatan apa
           yang harus Anda periksa sendiri.
         </p>
       </header>

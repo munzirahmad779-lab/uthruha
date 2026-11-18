@@ -45,8 +45,8 @@ export function AlatSidang() {
             Simulasi pertanyaan sidang
           </h2>
           <p className="mt-1.5 max-w-xl text-[13px] leading-relaxed text-ink-600">
-            {SIDANG.length} pertanyaan yang realistis diucapkan penguji — dalam bahasa Indonesia
-            dan Arab — beserta bukti naskah yang harus Anda tunjukkan.
+            {SIDANG.length} pertanyaan yang realistis diucapkan penguji, dalam bahasa Indonesia
+            dan Arab, beserta bukti naskah yang harus Anda tunjukkan.
           </p>
         </div>
         <span className="chip">{hasil.length} pertanyaan</span>

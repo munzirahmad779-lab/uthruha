@@ -156,7 +156,7 @@ export function StrukturTab({
                 <>
                   {" "}
                   dari target {c.targetHalaman} halaman (
-                  {labelSumberTarget(c.sumberTarget ?? "pemilik")}) —{" "}
+                  {labelSumberTarget(c.sumberTarget ?? "pemilik")}) :{" "}
                   <span className={babTercapai ? "font-semibold text-emerald-700" : "font-semibold text-amber-700"}>
                     {babTercapai ? "tercapai" : "belum tercapai"}
                   </span>

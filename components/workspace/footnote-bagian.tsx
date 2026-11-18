@@ -240,7 +240,7 @@ export function FootnoteBagian({
     <div className="mt-3 rounded-xl border border-ink-900/10 bg-white/60 px-3 py-2.5">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="text-[11.5px] font-semibold text-ink-800">
-          Footnote bagian ini — langsung sesuai {p.pedoman ? "pedoman kampus" : kampusProyek(p) ? "hawamisy template pedoman kampus" : "gaya sitasi proyek"} ({daftar.length})
+          Footnote bagian ini: langsung sesuai {p.pedoman ? "pedoman kampus" : kampusProyek(p) ? "hawamisy template pedoman kampus" : "gaya sitasi proyek"} ({daftar.length})
         </span>
         <div className="flex flex-wrap items-center gap-1.5">
           {p.sumber.length > 0 ? (
