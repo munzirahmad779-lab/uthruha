@@ -56,7 +56,10 @@ export default function MulaiPage() {
   // Pedoman WAJIB dipilih (keputusan pemilik 29 Okt 2026): indeks
   // TEMPLATE_PEDOMAN untuk template permanen, atau "sendiri" untuk
   // pedoman kampus lain yang disusun belakangan di ruang kerja.
-  const [pedomanIdx, setPedomanIdx] = useState<number | "sendiri" | null>(null);
+  // Pedoman DEFAULT web adalah Mangkoso (ketetapan rombakan
+  // 18 Nov 2026): terpilih sejak awal pada indeks 0, tetap bisa
+  // diganti pengguna di langkah Pedoman.
+  const [pedomanIdx, setPedomanIdx] = useState<number | "sendiri" | null>(0);
   // Titik mulai (perintah pemilik, 3 Nov 2026): id sub-bab template yang
   // dinyatakan sudah dikerjakan di luar Kitabah. Kosong = mulai dari awal.
   const [diLuar, setDiLuar] = useState<string[]>([]);
@@ -112,10 +115,13 @@ export default function MulaiPage() {
       lokasi: lokasi.trim(),
       populasi: populasi.trim(),
       fenomenaAr: fenomenaAr.trim(),
+      // Isykal maksimal 3 (ketetapan rombakan 18 Nov 2026): isykal 1
+      // dijawab Bab II, isykal 2 Bab III, isykal 3 Bab IV.
       rumusan: rumusan
         .split("\n")
         .map((s) => s.replace(/^[-*\d.)\s]+/, "").trim())
-        .filter(Boolean),
+        .filter(Boolean)
+        .slice(0, 3),
       // Template permanen yang dipilih di langkah Pedoman langsung menjadi
       // struktur + daftar isi proyek sejak awal, dengan daftar isi yang
       // disusun otomatis dari judul (hasilTpl, sama dengan pratinjau
@@ -593,8 +599,10 @@ export default function MulaiPage() {
             <div>
               <h2 className="text-lg font-bold text-ink-900">Rumusan masalah</h2>
               <p className="mt-1 text-[13px] text-ink-600">
-                Satu pertanyaan per baris, dalam bahasa Arab. Kosongkan bila masih ragu — aplikasi
-                akan menyusun draf pertanyaan awal yang bisa Anda sunting.
+                Satu pertanyaan per baris, dalam bahasa Arab, maksimal 3 pertanyaan (isykal):
+                isykal pertama dijawab Bab II, isykal kedua Bab III, isykal ketiga Bab IV.
+                Kosongkan bila masih ragu — aplikasi akan menyusun draf pertanyaan awal yang
+                bisa Anda sunting.
               </p>
               <textarea
                 className="input mt-5 min-h-32 text-right font-naskh text-[15px] leading-loose"

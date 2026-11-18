@@ -16,6 +16,21 @@
  *    berdiri sendiri, metodologi empat unsur); metode yang diakui:
  *    التحليلي، التطبيقي (الموضوعي)، النقدي، المقارن، تحقيق المخطوطات.
  *
+ * DIPERBARUI 18 Nov 2026 (ketetapan cakupan rombakan, perintah pemilik):
+ * Bab 1 Mangkoso kini mengikuti محتويات الرسالة pedoman EDISI REVISI
+ * (dokumen Muhtawayat-Revisi-Mangkoso-Asadiyah, keputusan pemilik
+ * 8 Nov 2026): fashl Penjelasan Pokok dan Batas Penelitian serta
+ * Kerangka Konseptual DIHAPUS dari Bab 1; urutan fashlnya menjadi
+ * latar belakang, rumusan masalah, penelitian terdahulu (fashl ketiga),
+ * tujuan dan manfaat (dengan dua mabhats), definisi istilah pada judul
+ * (fashl kelima, ringkas), metodologi (dengan lima mabhats), dan
+ * sistematika pembahasan. Kesimpulan Bab 5 mendapat dua mabhats
+ * (jawaban teoretis dan jawaban terapan). Aturan isi Bab II–IV
+ * dilengkapi pola panduan bab pedoman (Bab II: tamhid, fashl definisi,
+ * fashl hakikat, pembahasan lanjutan; tarjih penulis hanya di Bab IV).
+ * Pedoman Mangkoso adalah pedoman DEFAULT web (pilihan pertama dan
+ * terpilih awal di wizard).
+ *
  * DIBANGUN ULANG 4 Nov 2026 (Pembangunan Ulang Tahap 1) dari
  * SPEC-PEDOMAN.md, hasil verifikasi kata per kata ke kedua PDF resmi:
  *  - Mangkoso: Bab 1 dilengkapi التعريف بالموضوع وحدود البحث dan
@@ -78,24 +93,41 @@ const MANGKOSO: StrukturPedoman = SkemaStrukturPedoman.parse({
       nama: "Pendahuluan",
       namaAr: "المقدمة",
       tujuan:
-        "Bab pembuka berisi gambaran umum penelitian: seluruh unsur proposal (latar belakang sampai metodologi dan kerangka konseptual) diringkas di sini mengikuti urutan محتويات الرسالة pada pedoman.",
+        "Bab pembuka berisi fashl-fashl pendahuluan mengikuti محتويات الرسالة pedoman edisi revisi (ketetapan rombakan 18 Nov 2026): latar belakang, rumusan masalah, penelitian terdahulu (fashl ketiga), tujuan dan manfaat, definisi istilah pada judul (fashl kelima, ringkas), metodologi, dan sistematika pembahasan. Fashl Penjelasan Pokok dan Batas Penelitian serta Kerangka Konseptual tidak lagi menjadi fashl Bab 1 pada edisi revisi.",
       subBab: [
         { nama: "Latar Belakang Masalah", namaAr: "خلفية البحث", wajib: true },
-        { nama: "Pengenalan Topik dan Batasan Penelitian", namaAr: "التعريف بالموضوع وحدود البحث", wajib: true },
-        { nama: "Rumusan Masalah", namaAr: "مشكلات البحث", wajib: true },
+        { nama: "Rumusan Masalah", namaAr: "مشكلة البحث", wajib: true },
         { nama: "Penelitian Terdahulu", namaAr: "الدراسات السابقة", wajib: true },
-        { nama: "Tujuan Penelitian", namaAr: "أهداف البحث", wajib: true },
-        { nama: "Manfaat Penelitian", namaAr: "فوائد البحث", wajib: true },
-        { nama: "Definisi Istilah pada Judul", namaAr: "التعريف بالمصطلحات المذكورة في عنوان الرسالة", wajib: true },
-        { nama: "Metode Penelitian", namaAr: "منهج البحث", wajib: true },
-        { nama: "Kerangka Konseptual", namaAr: "الإطار المفهومي", wajib: true },
-        { nama: "Sistematika Pembahasan", namaAr: "محتويات البحث", wajib: true },
+        {
+          nama: "Tujuan dan Manfaat Penelitian",
+          namaAr: "أهداف البحث وفوائده",
+          wajib: true,
+          anak: [
+            { nama: "Tujuan Penelitian", namaAr: "أهداف البحث", wajib: true },
+            { nama: "Manfaat Penelitian", namaAr: "فوائد البحث", wajib: true },
+          ],
+        },
+        { nama: "Definisi Istilah pada Judul", namaAr: "التعريف بالمصطلحات الواردة في عنوان الرسالة", wajib: true },
+        {
+          nama: "Metode Penelitian",
+          namaAr: "منهجية البحث",
+          wajib: true,
+          anak: [
+            { nama: "Jenis Penelitian dan Metodenya", namaAr: "نوع البحث ومنهجه", wajib: true },
+            { nama: "Sumber Data", namaAr: "مصادر البيانات", wajib: true },
+            { nama: "Cara dan Alat Pengumpulan Data", namaAr: "طريقة جمع البيانات وأدواتها", wajib: true },
+            { nama: "Pengolahan dan Analisis Data", namaAr: "معالجة البيانات وتحليلها", wajib: true },
+            { nama: "Pengujian Keabsahan Data", namaAr: "اختبار صحة البيانات", wajib: true },
+          ],
+        },
+        { nama: "Sistematika Pembahasan", namaAr: "ترتيب الكتابة", wajib: true },
       ],
       aturan: [
         { teks: "Latar belakang wajib memuat empat hal: pentingnya topik (أهمية الموضوع), alasan memilih topik itu (أسباب اختياره), tujuannya (أهدافه), dan manfaatnya (الفائدة منه).", wajib: true },
-        { teks: "Pengenalan topik dan batasan penelitian (التعريف بالموضوع وحدود البحث) adalah unsur tersendiri sesudah latar belakang, bukan bagian dari latar belakang.", wajib: true },
-        { teks: "Rumusan masalah adalah pokok persoalan yang menjadi fokus peneliti, dirumuskan dari latar belakang.", wajib: true },
-        { teks: "Penelitian terdahulu yang dicantumkan adalah yang berkaitan dengan topik risalah (الدراسات السابقة التي تتعلق بموضوع الرسالة).", wajib: true },
+        { teks: "Rumusan masalah tepat tiga isykal; tiap isykal dijawab oleh satu bab isi: isykal pertama oleh Bab II, isykal kedua oleh Bab III, isykal ketiga oleh Bab IV.", wajib: true },
+        { teks: "Penelitian terdahulu yang dicantumkan adalah yang berkaitan dengan topik risalah (الدراسات السابقة التي تتعلق بموضوع الرسالة), dan tempatnya di Bab 1 fashl ketiga; penelitian terdahulu dilarang masuk Bab II.", wajib: true },
+        { teks: "Tujuan penelitian tiga, urut satu-satu dengan tiga isykal; manfaat penelitian memuat manfaat bagi akademik, bagi umat, dan bagi warga DDI.", wajib: true },
+        { teks: "Definisi istilah pada judul di Bab 1 (fashl kelima) hanya definisi ringkas sebagai pembatas penelitian; pembahasan definisi yang luas dari para ulama tempatnya di Bab II pada fashl definisi istilah kunci judul.", wajib: true },
         { teks: "Metode penelitian wajib menyebutkan jenis penelitian, sumber data, cara dan alat pengumpulan data, teknik pengolahan dan analisis data, serta pengujian keabsahan data.", wajib: true },
         { teks: "Format naskah: huruf Calibri 16 untuk isi, Calibri 18 untuk judul risalah, dan Calibri 12 untuk catatan kaki serta kata berbahasa Indonesia, spasi 1,5, kertas A4 HVS 70 gram.", wajib: true },
         { teks: "Jumlah halaman: risalah tidak kurang dari 150 halaman dan proposal (الأطروحة) tidak kurang dari 20 halaman; pedoman tidak memberi batas atas.", wajib: true },
@@ -114,6 +146,8 @@ const MANGKOSO: StrukturPedoman = SkemaStrukturPedoman.parse({
       subBab: [{ nama: "Jawaban Isykal Pertama", namaAr: "الإجابة عن السؤال الأول", wajib: false }],
       aturan: [
         { teks: "Isi bab adalah jawaban atas pertanyaan pertama pada rumusan masalah, hasil analisis peneliti sendiri.", wajib: true },
+        { teks: "Susunan bab mengikuti pola panduan Bab II: pengantar bab (التمهيد), lalu fashl definisi luas untuk tiap istilah kunci judul (tiap istilah satu mabhats dengan tiga mathlab: definisi bahasa, definisi istilah, dan pembahasan definisi sampai definisi yang dipilih), lalu fashl hakikat persoalan yang diteliti, lalu fashl pembahasan lanjutan jawaban isykal pertama.", wajib: true },
+        { teks: "Tarjih di bab ini hanya antar definisi (memilih definisi yang paling tepat); tarjih antar mazhab hanya menjadi bahan uraian, bukan tarjih penulis dan bukan hukum akhir. Penelitian terdahulu dilarang masuk bab ini karena tempatnya di Bab 1 fashl ketiga.", wajib: true },
         { teks: "Kutipan langsung kurang dari enam baris ditulis menyatu dengan teks dalam tanda kutip; enam baris atau lebih ditulis terpisah dengan jarak satu sejajar awal paragraf; kutipan tidak langsung ditulis menyatu tanpa tanda kutip. Terjemahan ayat dan hadis ditulis terpisah sejajar awal paragraf.", wajib: true },
         { teks: "Sub-bab (فصل dan مبحث) bab ini disusun mengikuti materi jawaban; jangan menyalin susunan Bab 1 ke sini.", wajib: false },
       ],
@@ -129,6 +163,7 @@ const MANGKOSO: StrukturPedoman = SkemaStrukturPedoman.parse({
       subBab: [{ nama: "Jawaban Isykal Kedua", namaAr: "الإجابة عن السؤال الثاني", wajib: false }],
       aturan: [
         { teks: "Isi bab adalah jawaban atas pertanyaan kedua pada rumusan masalah, hasil analisis peneliti sendiri.", wajib: true },
+        { teks: "Bab ini berisi penjelasan rinci atas persoalan isykal kedua; tarjih penulis tidak masuk bab ini (hukum dan tarjih penulis adalah produk Bab IV).", wajib: true },
         { teks: "Sub-bab (فصل dan مبحث) bab ini disusun mengikuti materi jawaban; jangan menyalin susunan Bab 1 ke sini.", wajib: false },
       ],
     },
@@ -143,6 +178,7 @@ const MANGKOSO: StrukturPedoman = SkemaStrukturPedoman.parse({
       subBab: [{ nama: "Jawaban Isykal Ketiga", namaAr: "الإجابة عن السؤال الثالث", wajib: false }],
       aturan: [
         { teks: "Isi bab adalah jawaban atas pertanyaan ketiga pada rumusan masalah, hasil analisis peneliti sendiri.", wajib: true },
+        { teks: "Bab ini memuat hukum dan tarjih penulis sebagai produk akhir penelitian, sesudah uraian Bab II dan Bab III.", wajib: true },
         { teks: "Pedoman mengikat bab ini pada pertanyaan ketiga dan tidak mengatur keadaannya bila rumusan masalah berjumlah lain; keadaan seperti itu disesuaikan dengan pembimbing.", wajib: false },
         { teks: "Sub-bab (فصل dan مبحث) bab ini disusun mengikuti materi jawaban; jangan menyalin susunan Bab 1 ke sini.", wajib: false },
       ],
@@ -151,9 +187,17 @@ const MANGKOSO: StrukturPedoman = SkemaStrukturPedoman.parse({
       nomor: 5,
       nama: "Penutup",
       namaAr: "الخاتمة",
-      tujuan: "Bab terakhir berisi kesimpulan dan saran dalam halaman yang sedikit, diikuti daftar pustaka dan lampiran.",
+      tujuan: "Bab terakhir berisi kesimpulan dan saran dalam halaman yang sedikit, diikuti daftar pustaka dan lampiran. Kesimpulan wajib menjawab ketiga isykal, dibedakan jawaban teoretisnya dan jawaban terapannya.",
       subBab: [
-        { nama: "Kesimpulan", namaAr: "الخلاصة", wajib: true },
+        {
+          nama: "Kesimpulan",
+          namaAr: "الخلاصة",
+          wajib: true,
+          anak: [
+            { nama: "Jawaban Teoretis atas Isykal", namaAr: "الإجابة النظرية", wajib: true },
+            { nama: "Jawaban Terapan atas Isykal", namaAr: "الإجابة التطبيقية", wajib: true },
+          ],
+        },
         { nama: "Saran", namaAr: "التوصيات", wajib: true },
       ],
       aturan: [

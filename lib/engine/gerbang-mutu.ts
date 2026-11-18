@@ -52,10 +52,16 @@ export function periksaGerbang(p: Project): HasilGerbang {
 
   const artikel = p.sumber.filter((s) => s.jenis === "artikel");
   const persenArtikel = p.sumber.length ? Math.round((artikel.length / p.sumber.length) * 100) : 0;
+  // Pedoman Mangkoso mensyaratkan rujukan tidak kurang dari 30 sumber
+  // (aturan Bab 5 template pedoman; ketetapan rombakan 18 Nov 2026):
+  // untuk proyek berpedoman Mangkoso ambang gerbang adalah 30, bukan
+  // ambang jenjang yang lebih rendah.
+  const pedomanMangkoso = /mangkoso/i.test(p.strukturPedoman?.namaPedoman ?? "");
+  const minSumber = pedomanMangkoso ? Math.max(a.minSumber, 30) : a.minSumber;
   syarat.push({
     id: "sumber",
-    label: `Minimal ${a.minSumber} rujukan tersimpan`,
-    terpenuhi: p.sumber.length >= a.minSumber,
+    label: `Minimal ${minSumber} rujukan tersimpan${pedomanMangkoso ? " (syarat Pedoman Mangkoso)" : ""}`,
+    terpenuhi: p.sumber.length >= minSumber,
     detail: `Saat ini ${p.sumber.length} rujukan.`,
   });
   syarat.push({

@@ -10,6 +10,8 @@ import {
 } from "@/lib/engine/estimasi-halaman";
 import type { Project } from "@/lib/engine/project";
 import { MIN_KAJIAN_DIRASAH, statusDirasah } from "@/lib/engine/dirasah";
+import { susunDaftarIsiOtomatis } from "@/lib/engine/daftar-isi-pedoman";
+import { TEMPLATE_PEDOMAN } from "@/lib/pedoman/template-pedoman";
 import { cekKesesuaian } from "@/lib/pedoman/cek-kesesuaian";
 import { IconArrowRight, IconDoc, IconPen } from "@/components/icons";
 import { DaftarIsiEditor } from "@/components/workspace/daftar-isi-editor";
@@ -41,8 +43,41 @@ export function StrukturTab({
     ubah({ bagianDiLuar: [...kini] });
   };
 
+  // Susun daftar isi bab dari judul + pedoman (alur pedoman langkah 5):
+  // kerangka dari template pedoman proyek; proyek tanpa template
+  // memakai pedoman DEFAULT web (Mangkoso). Menimpa daftar isi yang
+  // ada, jadi wajib konfirmasi dulu.
+  const susunDariJudul = () => {
+    const tpl = p.strukturPedoman ?? TEMPLATE_PEDOMAN[0]!;
+    if (
+      !window.confirm(
+        `Susun ulang daftar isi dari judul mengikuti ${tpl.namaPedoman}? Daftar isi sekarang akan diganti; isi draf yang sudah Anda tulis tidak dihapus, tetapi bagian yang tidak lagi ada di daftar isi baru tidak tampil.`,
+      )
+    )
+      return;
+    const hasil = susunDaftarIsiOtomatis(tpl, p.judulAr || p.topikAr || "");
+    ubah({
+      daftarIsi: hasil.daftar,
+      strukturPedoman: tpl,
+      ...(hasil.dariJudul ? { daftarIsiDariJudul: true } : { daftarIsiDariJudul: false }),
+    });
+  };
+
   return (
     <div className="space-y-6">
+      <section className="rounded-2xl border border-ink-900/10 bg-white/70 p-4">
+        <h3 className="text-[13px] font-bold text-ink-900">Daftar isi mengikuti pedoman</h3>
+        <p className="mt-1 max-w-2xl text-[12px] leading-relaxed text-ink-600">
+          Daftar isi bab disusun dari judul penelitian dan template pedoman proyek
+          ({p.strukturPedoman?.namaPedoman ?? "Pedoman Mangkoso, pedoman bawaan web"}): Bab I
+          mengikuti fashl pedoman, Bab II menjawab isykal pertama, Bab III isykal kedua, Bab IV
+          isykal ketiga. Susun ulang bila judul berubah atau daftar isi terlanjur jauh dari
+          pedoman.
+        </p>
+        <button type="button" onClick={susunDariJudul} className="btn-ghost mt-3">
+          Susun daftar isi dari judul
+        </button>
+      </section>
       <DaftarIsiEditor p={p} ubah={ubah} />
       {p.strukturPedoman && (
         <section className="rounded-2xl border border-ink-900/10 bg-parchment-100/60 p-4">

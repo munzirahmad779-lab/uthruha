@@ -764,6 +764,49 @@ export function susunDaftarIsiOtomatis(
           labelAr: relasiAr,
         });
       }
+      // Pola Bab II Pedoman Mangkoso (ketetapan rombakan 18 Nov 2026,
+      // dari panduan bab pedoman): bab dibuka التمهيد, tiap fashl
+      // definisi istilah kunci memuat mathlab ketiga (pembahasan
+      // definisi dan definisi yang dipilih), lalu fashl hakikat
+      // persoalan dan fashl pembahasan lanjutan sebelum perancah
+      // jawaban isykal. Hanya pedoman Mangkoso; pedoman lain
+      // mempertahankan susunan lama.
+      if (/mangkoso/i.test(tpl.namaPedoman)) {
+        const denganMunaqasyah = sections.map((s) =>
+          s.id.startsWith(`${awalan}-`) && s.id !== `${awalan}-relasi`
+            ? {
+                ...s,
+                anak: [
+                  ...(s.anak ?? []),
+                  {
+                    id: `${s.id}-munaqasyah`,
+                    labelId: "Pembahasan Definisi dan Definisi yang Dipilih",
+                    labelAr: "مناقشة التعريفات والتعريف المختار",
+                  },
+                ],
+              }
+            : s,
+        );
+        berubah = true;
+        return {
+          ...db,
+          sections: [
+            { id: `${awalan}-tamhid`, labelId: "Pengantar Bab", labelAr: "التمهيد" },
+            ...denganMunaqasyah,
+            {
+              id: `${awalan}-hakikat`,
+              labelId: "Hakikat Persoalan yang Diteliti",
+              labelAr: "حقيقة موضوع البحث",
+            },
+            {
+              id: `${awalan}-pembahasan`,
+              labelId: "Pembahasan Lanjutan Jawaban Isykal Pertama",
+              labelAr: "المباحث التفصيلية في جواب السؤال الأول",
+            },
+            ...db.sections,
+          ],
+        };
+      }
       berubah = true;
       return { ...db, sections: [...sections, ...db.sections] };
     }

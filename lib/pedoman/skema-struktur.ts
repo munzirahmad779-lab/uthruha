@@ -24,6 +24,22 @@ export const SkemaSubBabStruktur = z.object({
   nama: z.string().min(2, "nama sub-bab minimal 2 karakter"),
   namaAr: z.string().optional(),
   wajib: z.boolean().default(true),
+  /**
+   * Mabhats di bawah fashl ini (rombakan 18 Nov 2026): Muhtawayat
+   * ar-Risalah Mangkoso memuat mabhats bernama di bawah beberapa fashl
+   * Bab 1 (Ahdaf wa Fawaiduh: 2 mabhats; Manhajiyyah: 5 mabhats) dan di
+   * bawah Khulashah Bab 5. Terproyeksi menjadi SubBabKustom.anak.
+   */
+  anak: z
+    .array(
+      z.object({
+        nama: z.string().min(2, "nama mabhats minimal 2 karakter"),
+        namaAr: z.string().optional(),
+        wajib: z.boolean().default(true),
+      }),
+    )
+    .max(10)
+    .optional(),
 });
 
 export const SkemaBabStruktur = z.object({
@@ -245,10 +261,22 @@ export function strukturKeDaftarIsi(s: StrukturPedoman): BabKustom[] {
       ...(b.labelAplikasi ? { labelAplikasi: true } : {}),
       ...(b.tujuan ? { tujuan: b.tujuan } : {}),
       ...(b.aturan.length > 0 ? { aturan: b.aturan.map((a) => a.teks) } : {}),
-      sections: b.subBab.map((sub, j) => ({
-        id: idSubBabPedoman(sub.nama, sub.namaAr || "", `bab-pedoman-${b.nomor}-sub-${j + 1}`, terpakai),
-        labelId: sub.nama,
-        labelAr: sub.namaAr || "",
-      })) as SubBabKustom[],
+      sections: b.subBab.map((sub, j) => {
+        const idSub = idSubBabPedoman(sub.nama, sub.namaAr || "", `bab-pedoman-${b.nomor}-sub-${j + 1}`, terpakai);
+        return {
+          id: idSub,
+          labelId: sub.nama,
+          labelAr: sub.namaAr || "",
+          ...(sub.anak && sub.anak.length > 0
+            ? {
+                anak: sub.anak.map((a, k) => ({
+                  id: `${idSub}-mabhats-${k + 1}`,
+                  labelId: a.nama,
+                  labelAr: a.namaAr || "",
+                })),
+              }
+            : {}),
+        };
+      }) as SubBabKustom[],
     }));
 }
