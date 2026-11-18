@@ -15,7 +15,7 @@ function PhoneWorkspace() {
   return (
     <div className="relative mx-auto w-fit">
       <div className="phone-glow" aria-hidden />
-      <div className="phone-frame" role="img" aria-label="Contoh tampilan ruang kerja Kitabah di ponsel: daftar isi risalah mengikuti pedoman, Bab I sampai Bab IV, dengan progres penulisan.">
+      <div className="phone-frame" role="img" aria-label="Contoh tampilan ruang kerja Kitabah di ponsel: daftar isi risalah mengikuti pedoman, Bab I sampai Bab IV, dengan label tahap tiap bab.">
         <div className="phone-notch" aria-hidden />
         <div className="flex h-full flex-col rounded-[30px] bg-[#f5f5f7] p-4 text-left">
           <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-neutral-500">
@@ -26,23 +26,17 @@ function PhoneWorkspace() {
           </p>
           <div className="mt-3 space-y-2 text-[10.5px] font-medium text-neutral-700">
             {[
-              ["Bab I · Pendahuluan", "Fashl mengikuti pedoman", "72%"],
-              ["Bab II · Isykal 1", "Definisi & hakikat", "45%"],
-              ["Bab III · Isykal 2", "Penjelasan rinci", "20%"],
-              ["Bab IV · Isykal 3", "Hukum & tarjih", "0%"],
-            ].map(([bab, isi, persen]) => (
+              ["Bab I · Pendahuluan", "Fashl mengikuti pedoman", "Susunan"],
+              ["Bab II · Isykal 1", "Definisi & hakikat", "Pembahasan"],
+              ["Bab III · Isykal 2", "Penjelasan rinci", "Pembahasan"],
+              ["Bab IV · Isykal 3", "Hukum & tarjih", "Putusan"],
+            ].map(([bab, isi, tahap]) => (
               <div key={bab} className="rounded-xl bg-white p-2.5 shadow-sm">
                 <div className="flex items-center justify-between gap-2">
                   <span className="font-semibold text-neutral-900">{bab}</span>
-                  <span className="font-mono text-[9px] text-neutral-500">{persen}</span>
+                  <span className="font-mono text-[9px] uppercase tracking-[0.12em] text-neutral-500">{tahap}</span>
                 </div>
                 <p className="mt-0.5 text-neutral-500">{isi}</p>
-                <div className="mt-1.5 h-1 overflow-hidden rounded-full bg-neutral-200">
-                  <div
-                    className="h-full rounded-full bg-segar-500"
-                    style={{ width: persen }}
-                  />
-                </div>
               </div>
             ))}
           </div>
