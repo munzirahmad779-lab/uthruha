@@ -12,5 +12,10 @@
   },
   "observability": {
     "enabled": true
+  },
+  // Jadwal sama dengan vercel.json di main: bank rujukan diperbarui harian
+  // pukul 20:00 UTC, memanggil rute /api/kron/bank-rujukan.
+  "triggers": {
+    "crons": ["0 20 * * *"]
   }
 }
