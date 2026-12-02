@@ -199,6 +199,13 @@ const JALUR_BEBAS = new Set([
   // alamatnya hanya diketahui pemilik dan agen yang diberi kunci.
   "/masuk-persona",
   "/api/persona",
+  // Halaman kumpul tautan (gaya Lynk.id) untuk bio Instagram pemilik
+  // (2 Des 2026): satu tautan di bio mengarah ke /link. Halaman statis
+  // + asetnya harus tercapai tanpa sesi, seperti /toko sebelumnya.
+  "/link",
+  "/link/",
+  "/link/foto-profil.jpg",
+  "/link/banner-profil.webp",
 ]);
 
 /**
