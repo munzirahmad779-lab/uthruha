@@ -30,15 +30,30 @@
   }
   .wrap{max-width:640px;margin:0 auto;padding:0 16px 48px}
 
-  /* Banner */
+  /* Banner: berkas banner-profil.webp rasio asli 3:1.
+     Separuh kiri banner sengaja kosong dan gelap untuk foto profil dan nama. */
   .banner{
-    height:128px;
+    aspect-ratio:3/1;
     margin:0 -16px;
-    background:
-      radial-gradient(circle at 15% 30%, rgba(255,255,255,.22) 0 34px, transparent 35px),
-      radial-gradient(circle at 82% 70%, rgba(255,255,255,.16) 0 52px, transparent 53px),
-      radial-gradient(circle at 60% 15%, rgba(255,255,255,.12) 0 22px, transparent 23px),
-      linear-gradient(120deg, var(--terra-dark) 0%, var(--terra) 55%, var(--gold) 130%);
+    position:relative;
+    overflow:hidden;
+    background:#3B2A1A;
+  }
+  .banner-bg{
+    position:absolute;inset:0;width:100%;height:100%;
+    object-fit:cover;display:block;
+  }
+  .banner-id{
+    position:absolute;left:20px;top:50%;transform:translateY(-50%);
+    display:flex;align-items:center;gap:12px;
+  }
+  .banner-id img{
+    width:58px;height:58px;border-radius:50%;object-fit:cover;flex:none;
+    border:2px solid rgba(255,255,255,.85);background:#E8DCCB;
+  }
+  .banner-id .bname{
+    color:#FFF;font-weight:800;font-size:1rem;line-height:1.25;max-width:220px;
+    text-shadow:0 1px 8px rgba(0,0,0,.5);
   }
 
   /* Profil */
@@ -77,25 +92,12 @@
     background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
     box-shadow:var(--shadow);padding:14px;margin-bottom:16px;
   }
-  /* Slot sampul: rasio tetap 16/10. Bila berkas sampul dari SANAA-K5 sudah ada,
-     ganti isi div.cover dengan <img src="NAMA-BERKAS.jpg" alt="..."> berukuran sama. */
+  /* Sampul produk: berkas WebP rasio asli 3:4 portrait, tampil utuh tanpa potong. */
   .cover{
-    aspect-ratio:16/10;border-radius:12px;overflow:hidden;
-    display:flex;flex-direction:column;justify-content:flex-end;
-    padding:16px;color:#FFF;position:relative;
+    aspect-ratio:3/4;border-radius:12px;overflow:hidden;
+    background:#E8DCCB;
   }
-  .cover .chip{
-    position:absolute;top:12px;left:12px;
-    background:rgba(255,255,255,.92);color:var(--ink);
-    font-size:.68rem;font-weight:800;letter-spacing:.08em;
-    padding:4px 10px;border-radius:999px;
-  }
-  .cover h3{font-size:1.28rem;line-height:1.2;font-weight:800;text-shadow:0 1px 6px rgba(0,0,0,.25)}
-  .cover p{font-size:.86rem;opacity:.92;margin-top:3px}
-  .cover-esai{background:linear-gradient(135deg,#14532D,#1E7A46 60%,#2E9E5B)}
-  .cover-tanya{background:linear-gradient(135deg,#8C3A1B,#B4552D 60%,#D97B3F)}
-  .cover-panduan{background:linear-gradient(135deg,#0F3B4C,#17607C 60%,#1F86A8)}
-  .cover-bundel{background:linear-gradient(135deg,#4A2A6D,#7A4FA3 60%,#D9A441 140%)}
+  .cover img{width:100%;height:100%;object-fit:cover;display:block}
 
   .card-body{padding:14px 4px 2px}
   .card-body h2{font-size:1.06rem;line-height:1.35;font-weight:700}
@@ -135,17 +137,24 @@
   footer a{color:var(--terra-dark);font-weight:600;text-decoration:none}
 
   @media (min-width:720px){
-    .banner{height:150px}
+    .banner-id{left:28px}
+    .banner-id img{width:76px;height:76px}
+    .banner-id .bname{font-size:1.25rem;max-width:300px}
     .avatar{width:120px;height:120px;margin-top:-60px}
     .profile h1{font-size:1.65rem}
-    .cover h3{font-size:1.5rem}
   }
 </style>
 </head>
 <body>
 <div class="wrap">
 
-  <div class="banner" role="img" aria-label="Banner profil Ahmad Yusuf Mubarak"></div>
+  <div class="banner">
+    <img class="banner-bg" src="banner-profil.webp" alt="" aria-hidden="true">
+    <div class="banner-id">
+      <img src="foto-profil.jpg" alt="Foto Ahmad Yusuf Mubarak" width="150" height="150">
+      <span class="bname">Ahmad Yusuf Mubarak, S.Ag., M.Ag.</span>
+    </div>
+  </div>
 
   <header class="profile">
     <img class="avatar" src="foto-profil.jpg" alt="Foto Ahmad Yusuf Mubarak" width="150" height="150">
@@ -195,11 +204,8 @@
   <h2 class="section-title">Ebook LPDP</h2>
 
   <article class="card">
-    <!-- Slot sampul: ganti dengan berkas sampul-esai.jpg dari SANAA-K5 bila sudah ada -->
-    <div class="cover cover-esai">
-      <span class="chip">EBOOK</span>
-      <h3>ESAI LPDP LOLOS</h3>
-      <p>Bedah Esai Pribadi dari S2 sampai S3</p>
+    <div class="cover">
+      <img src="sampul-esai-lpdp-lolos.webp" alt="Sampul Ebook ESAI LPDP LOLOS: Bedah Esai Pribadi dari S2 sampai S3" loading="lazy">
     </div>
     <div class="card-body">
       <h2>Ebook ESAI LPDP LOLOS: Bedah Esai Pribadi dari S2 sampai S3</h2>
@@ -213,11 +219,8 @@
   </article>
 
   <article class="card">
-    <!-- Slot sampul: ganti dengan berkas sampul-100-pertanyaan.jpg dari SANAA-K5 bila sudah ada -->
-    <div class="cover cover-tanya">
-      <span class="chip">EBOOK</span>
-      <h3>100 PERTANYAAN SUBSTANSI LPDP</h3>
-      <p>Wajib Kamu Kuasai Sebelum Wawancara</p>
+    <div class="cover">
+      <img src="sampul-100-pertanyaan-substansi-lpdp.webp" alt="Sampul Ebook 100 Pertanyaan Substansi LPDP yang Wajib Kamu Kuasai Sebelum Wawancara" loading="lazy">
     </div>
     <div class="card-body">
       <h2>Ebook 100 Pertanyaan Substansi LPDP yang Wajib Kamu Kuasai Sebelum Wawancara</h2>
@@ -231,11 +234,8 @@
   </article>
 
   <article class="card">
-    <!-- Slot sampul: ganti dengan berkas sampul-panduan-pku.jpg dari SANAA-K5 bila sudah ada -->
-    <div class="cover cover-panduan">
-      <span class="chip">EBOOK</span>
-      <h3>PANDUAN LOLOS LPDP PKU</h3>
-      <p>Dari Pesantren ke Doktoral</p>
+    <div class="cover">
+      <img src="sampul-panduan-lolos-lpdp-pku.webp" alt="Sampul Ebook Panduan Lolos LPDP PKU: Dari Pesantren ke Doktoral" loading="lazy">
     </div>
     <div class="card-body">
       <h2>Ebook Panduan Lolos LPDP PKU: Dari Pesantren ke Doktoral</h2>
@@ -249,11 +249,8 @@
   </article>
 
   <article class="card">
-    <!-- Slot sampul: ganti dengan berkas sampul-bundling.jpg dari SANAA-K5 bila sudah ada -->
-    <div class="cover cover-bundel">
-      <span class="chip">PAKET BUNDLING</span>
-      <h3>SEMUA EBOOK LPDP</h3>
-      <p>Esai Lolos, 100 Pertanyaan Substansi, dan Panduan PKU</p>
+    <div class="cover">
+      <img src="sampul-paket-bundling.webp" alt="Sampul Paket Bundling Semua Ebook LPDP" loading="lazy">
     </div>
     <div class="card-body">
       <h2>Paket Bundling Semua Ebook LPDP</h2>
