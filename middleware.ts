@@ -148,6 +148,20 @@ const JALUR_BEBAS = new Set([
   "/icon-192.png",
   "/icon-512.png",
   "/apple-touch-icon.png",
+  // Halaman toko LPDP (2 Des 2026, perintah pemilik): etalase publik
+  // statis di public/toko/ yang ditautkan dari media sosial pemilik.
+  // Isinya hanya katalog ebook + tautan WhatsApp, tanpa data pengguna
+  // dan tanpa API; ia memang harus tercapai tanpa sesi, sama seperti
+  // berkas merek di atas. Berkasnya disebut satu per satu persis pola
+  // daftar ini; tidak ada jalur aplikasi lain yang dibuka.
+  "/toko",
+  "/toko/banner-profil.webp",
+  "/toko/foto-profil.jpg",
+  "/toko/sampul-esai-lpdp-lolos.webp",
+  "/toko/sampul-100-pertanyaan-substansi-lpdp.webp",
+  "/toko/sampul-panduan-lolos-lpdp-pku.webp",
+  "/toko/sampul-paket-bundling.webp",
+  "/toko/sampul-proposal-disertasi.webp",
   // Login Google kini terjadi DI halaman awal, SEBELUM kunci akses —
   // endpoint penukar id_token dan pembaca status identitas harus bisa
   // dicapai tanpa cookie gerbang. Keamanan keduanya BUKAN gerbang ini:
